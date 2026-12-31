@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourate Al-Baqarah — Mot à Mot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #475569;
+
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --mint-bg: #ecfdf5;
+      --mint-border: #a7f3d0;
+      --sky-bg: #f0f9ff;
+      --sky-border: #bae6fd;
+      --lavender-bg: #f5f3ff;
+      --lavender-border: #ddd6fe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button, select, input[type="search"] {
+      font-family: inherit;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    input[type="search"] {
+      cursor: text;
+      min-width: 170px;
+    }
+
+    button:hover, select:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    button.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .page-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .page-meta strong {
+      color: #0f172a;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .verse-card {
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid transparent;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .theme-rose { background: var(--rose-bg); border-color: var(--rose-border); }
+    .theme-mint { background: var(--mint-bg); border-color: var(--mint-border); }
+    .theme-sky { background: var(--sky-bg); border-color: var(--sky-border); }
+    .theme-lavender { background: var(--lavender-bg); border-color: var(--lavender-border); }
+
+    .verse-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .verse-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .words-grid {
+      display: flex;
+      flex-wrap: wrap;
+      direction: rtl;
+      gap: 0.6rem 0.45rem;
+      align-items: flex-start;
+    }
+
+    .word-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0.35rem 0.5rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      min-width: 68px;
+      transition: background 0.15s ease;
+    }
+
+    .word-box:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .ar {
+      font-family: 'Scheherazade New', 'Amiri Quran', serif;
+      font-size: 1.85rem;
+      line-height: 1.9;
+      color: #0f172a;
+      direction: rtl;
+      user-select: text;
+    }
+
+    .fr {
+      direction: ltr;
+      font-size: 0.78rem;
+      color: #334155;
+      margin-top: 0.1rem;
+      line-height: 1.25;
+      max-width: 140px;
+      padding: 0.12rem 0.25rem;
+      border-radius: 4px;
+    }
+
+    body.study-mode .fr {
+      color: transparent;
+      background: #e2e8f0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.study-mode .word-box:hover .fr,
+    body.study-mode .word-box.revealed .fr {
+      color: #0f172a;
+      background: transparent;
+    }
+
+    body.edit-mode .fr {
+      background: #ffffff;
+      outline: 1px dashed #94a3b8;
+      cursor: text;
+    }
+
+    .nav-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      gap: 0.75rem;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      header, .nav-bottom, .controls { display: none !important; }
+      body { background: #ffffff; }
+      main { max-width: 100%; margin: 0; padding: 0; }
+      .page-meta { border: none; padding: 0 0 0.5rem 0; }
+      .verse-card { break-inside: auto; page-break-inside: auto; }
+      .word-box { break-inside: avoid; background: rgba(255, 255, 255, 0.85); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Sourate Al-Baqarah — Mot à Mot</h1>
+        <span>Édition interactive arabe / français • Navigation par page du Moushaf</span>
+      </div>
+      <div class="controls">
+        <button id="prevBtn" title="Page précédente">← Précédente</button>
+        <select id="pageSelect" aria-label="Choisir une page du Moushaf"></select>
+        <button id="nextBtn" title="Page suivante">Suivante →</button>
+        <input type="search" id="searchInput" placeholder="Rechercher un mot / verset..." />
+        <button id="studyBtn">Mode Étude</button>
+        <button id="editBtn">Mode Édition</button>
+        <button id="exportBtn">Export JSON</button>
+        <button id="resetBtn">Réinitialiser</button>
+        <button id="printBtn">Imprimer / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-meta">
+      <div>
+        <strong id="pageTitle">Page 2 du Moushaf</strong>
+        <span class="badge" id="juzBadge">Juz 1</span>
+        <span class="badge" id="rangeBadge">2:1–2:5</span>
+      </div>
+      <div class="status" id="statusText">Prêt</div>
+    </div>
+
+    <div id="content"></div>
+
+    <div class="nav-bottom">
+      <button id="prevBtnBottom">← Page précédente</button>
+      <span class="status" id="countStatus"></span>
+      <button id="nextBtnBottom">Page suivante →</button>
+    </div>
+  </main>
+
+  <script>
+    // Initialisation du tableau global avant le chargement des fichiers JS externes
+    window.MUSHAF_PAGES = [];
+  </script>
+
+  <!-- Chargement des 3 fichiers de données AVANT le script d'affichage -->
+  <script src="pages_02_15.js"></script>
+  <script src="pages_16_30.js"></script>
+  <script src="pages_31_49.js"></script>
+
+  <script>
+    const STORAGE_KEY = "baqarah_mot_a_mot_edits_v1";
+
+    function loadSavedEdits() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveEdits(edits) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+    }
+
+    // Fusionner et trier les pages sans doublons (par numéro de page)
+    function buildPages() {
+      const map = new Map();
+      const raw = [
+        ...(Array.isArray(window.MUSHAF_PAGES) ? window.MUSHAF_PAGES : []),
+        ...(Array.isArray(window.MUSHAF_DATA_PART1) ? window.MUSHAF_DATA_PART1 : []),
+        ...(Array.isArray(window.MUSHAF_DATA_PART2) ? window.MUSHAF_DATA_PART2 : []),
+        ...(Array.isArray(window.MUSHAF_DATA_PART3) ? window.MUSHAF_DATA_PART3 : [])
+      ];
+
+      raw.forEach((p) => {
+        if (p && typeof p.page === "number") {
+          map.set(p.page, p);
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => a.page - b.page);
+    }
+
+    const pages = buildPages();
+    let currentIndex = 0;
+    let isEditMode = false;
+    let isStudyMode = false;
+    const savedEdits = loadSavedEdits();
+
+    const pageSelect = document.getElementById("pageSelect");
+    const pageTitle = document.getElementById("pageTitle");
+    const juzBadge = document.getElementById("juzBadge");
+    const rangeBadge = document.getElementById("rangeBadge");
+    const statusText = document.getElementById("statusText");
+    const countStatus = document.getElementById("countStatus");
+    const contentEl = document.getElementById("content");
+    const searchInput = document.getElementById("searchInput");
+
+    const studyBtn = document.getElementById("studyBtn");
+    const editBtn = document.getElementById("editBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    function initSelect() {
+      pageSelect.innerHTML = "";
+      pages.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `Page ${p.page} (${p.range || ""})`;
+        pageSelect.appendChild(opt);
+      });
+    }
+
+    function getWordKey(pageNum, verseNum, wordIdx) {
+      return `${pageNum}|${verseNum}|${wordIdx}`;
+    }
+
+    function renderVerseCard(p, verse) {
+      const card = document.createElement("section");
+      card.className = `verse-card theme-${verse.theme || "rose"}`;
+
+      const header = document.createElement("div");
+      header.className = "verse-header";
+      header.innerHTML = `<span class="verse-num">${verse.num}</span>`;
+      card.appendChild(header);
+
+      const grid = document.createElement("div");
+      grid.className = "words-grid";
+
+      (verse.words || []).forEach((w, wIdx) => {
+        const box = document.createElement("div");
+        box.className = "word-box";
+
+        const ar = document.createElement("div");
+        ar.className = "ar";
+        ar.textContent = w.ar;
+
+        const key = getWordKey(p.page, verse.num, wIdx);
+        const fr = document.createElement("div");
+        fr.className = "fr";
+        fr.textContent = savedEdits[key] !== undefined ? savedEdits[key] : w.fr;
+        fr.contentEditable = isEditMode ? "true" : "false";
+
+        if (isEditMode) {
+          fr.addEventListener("input", () => {
+            savedEdits[key] = fr.textContent.trim();
+            saveEdits(savedEdits);
+            statusText.textContent = "Modifications enregistrées";
+          });
+        }
+
+        box.addEventListener("click", () => {
+          if (isStudyMode) box.classList.toggle("revealed");
+        });
+
+        box.appendChild(ar);
+        box.appendChild(fr);
+        grid.appendChild(box);
+      });
+
+      card.appendChild(grid);
+      return card;
+    }
+
+    function renderCurrentPage() {
+      const query = searchInput.value.trim().toLowerCase();
+      contentEl.innerHTML = "";
+
+      if (pages.length === 0) {
+        contentEl.innerHTML = `<div class="empty-state">Aucune page chargée. Vérifiez que les fichiers <code>pages_02_15.js</code>, <code>pages_16_30.js</code> et <code>pages_31_49.js</code> sont bien à côté de <code>index.html</code>.</div>`;
+        return;
+      }
+
+      if (query) {
+        let matches = 0;
+        pageTitle.textContent = `Recherche : "${searchInput.value.trim()}"`;
+        juzBadge.textContent = "Toutes les pages";
+        rangeBadge.textContent = "Filtré";
+
+        pages.forEach((p) => {
+          (p.verses || []).forEach((v) => {
+            const hit =
+              v.num.toLowerCase().includes(query) ||
+              (v.words || []).some((w, i) => {
+                const key = getWordKey(p.page, v.num, i);
+                const frText = (savedEdits[key] !== undefined ? savedEdits[key] : w.fr).toLowerCase();
+                return w.ar.includes(query) || frText.includes(query);
+              });
+            if (hit) {
+              matches++;
+              contentEl.appendChild(renderVerseCard(p, v));
+            }
+          });
+        });
+
+        if (matches === 0) {
+          contentEl.innerHTML = `<div class="empty-state">Aucun résultat pour « ${searchInput.value.trim()} ».</div>`;
+        }
+        statusText.textContent = `${matches} verset(s) trouvé(s)`;
+        countStatus.textContent = `${pages.length} page(s) chargée(s)`;
+        return;
+      }
+
+      const p = pages[currentIndex];
+      pageSelect.value = currentIndex;
+      pageTitle.textContent = `Page ${p.page} du Moushaf`;
+      juzBadge.textContent = `Juz ${p.juz || 1}`;
+      rangeBadge.textContent = p.range || "";
+
+      (p.verses || []).forEach((v) => {
+        contentEl.appendChild(renderVerseCard(p, v));
+      });
+
+      const prevDisabled = currentIndex <= 0;
+      const nextDisabled = currentIndex >= pages.length - 1;
+      document.getElementById("prevBtn").disabled = prevDisabled;
+      document.getElementById("prevBtnBottom").disabled = prevDisabled;
+      document.getElementById("nextBtn").disabled = nextDisabled;
+      document.getElementById("nextBtnBottom").disabled = nextDisabled;
+
+      countStatus.textContent = `Page ${currentIndex + 1} sur ${pages.length} (Moushaf : ${pages.map((x) => x.page).join(", ")})`;
+      statusText.textContent = isEditMode ? "Mode Édition actif" : isStudyMode ? "Mode Étude actif" : "Prêt";
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        searchInput.value = "";
+        renderCurrentPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < pages.length - 1) {
+        currentIndex++;
+        searchInput.value = "";
+        renderCurrentPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("prevBtnBottom").addEventListener("click", goPrev);
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("nextBtnBottom").addEventListener("click", goNext);
+
+    pageSelect.addEventListener("change", (e) => {
+      currentIndex = Number(e.target.value);
+      searchInput.value = "";
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    searchInput.addEventListener("input", renderCurrentPage);
+
+    studyBtn.addEventListener("click", () => {
+      isStudyMode = !isStudyMode;
+      document.body.classList.toggle("study-mode", isStudyMode);
+      studyBtn.classList.toggle("active", isStudyMode);
+      renderCurrentPage();
+    });
+
+    editBtn.addEventListener("click", () => {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle("edit-mode", isEditMode);
+      editBtn.classList.toggle("active", isEditMode);
+      renderCurrentPage();
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const merged = pages.map((p) => ({
+        ...p,
+        verses: (p.verses || []).map((v) => ({
+          ...v,
+          words: (v.words || []).map((w, i) => {
+            const key = getWordKey(p.page, v.num, i);
+            return { ar: w.ar, fr: savedEdits[key] !== undefined ? savedEdits[key] : w.fr };
+          })
+        }))
+      }));
+
+      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sourate_al_baqarah_data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      statusText.textContent = "Export JSON téléchargé";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (confirm("Réinitialiser toutes vos modifications locales ?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        Object.keys(savedEdits).forEach((k) => delete savedEdits[k]);
+        renderCurrentPage();
+        statusText.textContent = "Modifications réinitialisées";
+      }
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+
+    // Initialisation immédiate après chargement des 3 fichiers JS
+    initSelect();
+    renderCurrentPage();
+  </script>
+</body>
+</html>
