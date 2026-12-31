@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sourate Al-Baqarah (سُورَةُ البَقَرَةِ) — Étude Mot à Mot</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Amiri (Uthmani Arabic) & Plus Jakarta Sans (French UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #fdfbf9;
+      --font-ar: 'Amiri', 'Traditional Arabic', serif;
+      --font-fr: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-fr);
+      background-color: var(--bg-app);
+      color: #334155;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+    }
+
+    /* Palette Pastel Alternée pour les versets */
+    .pastel-0 { background-color: #fff5f7; border-color: #fbcfe8; } /* Rose poudré */
+    .pastel-1 { background-color: #f0fdf7; border-color: #bbf7d0; } /* Vert menthe */
+    .pastel-2 { background-color: #f0f9ff; border-color: #bae6fd; } /* Bleu ciel */
+    .pastel-3 { background-color: #f5f3ff; border-color: #ddd6fe; } /* Lavande */
+
+    .pastel-0 .verse-badge { background-color: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+    .pastel-1 .verse-badge { background-color: #dcfce7; color: #166534; border-color: #86efac; }
+    .pastel-2 .verse-badge { background-color: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .pastel-3 .verse-badge { background-color: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+
+    /* Flux RTL mot-à-mot */
+    .word-stream {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      direction: rtl;
+      gap: 0.75rem 0.6rem;
+      align-items: stretch;
+    }
+
+    .word-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 4.5rem;
+      padding: 0.45rem 0.65rem;
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .word-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    .ar-text {
+      font-family: var(--font-ar);
+      font-size: 1.75rem;
+      line-height: 1.75;
+      color: #0f172a;
+      white-space: nowrap;
+      padding: 0 0.15rem;
+    }
+
+    .fr-text {
+      font-size: 0.82rem;
+      line-height: 1.3;
+      color: #475569;
+      direction: ltr;
+      text-align: center;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 0.35rem;
+      margin-top: 0.2rem;
+      width: 100%;
+      transition: filter 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+      border-radius: 0.35rem;
+    }
+
+    /* Mode Étude : masquer le français jusqu'au survol ou clic */
+    body.study-mode .word-card:not(.revealed) .fr-text {
+      filter: blur(5px);
+      opacity: 0.35;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.study-mode .word-card:not(.revealed):hover .fr-text {
+      filter: blur(2px);
+      opacity: 0.75;
+    }
+
+    body.study-mode .word-card.revealed .fr-text {
+      filter: none;
+      opacity: 1;
+      background-color: #fefce8;
+    }
+
+    /* Mode Édition */
+    body.edit-mode .fr-text {
+      cursor: text;
+      background-color: #fffbeb;
+      border: 1px dashed #f59e0b;
+      padding: 0.25rem 0.35rem;
+      outline: none;
+    }
+
+    body.edit-mode .fr-text:focus {
+      background-color: #ffffff;
+      border: 1.5px solid #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    /* Coloration Tajweed subtile et claire */
+    .tj-ghunnah { color: #15803d; }    /* Ghunnah / Nasalisation */
+    .tj-qalqalah { color: #1d4ed8; }   /* Qalqalah */
+    .tj-madd-obl { color: #b91c1c; }   /* Madd obligatoire / Lazim / Muttasil / Munfasil */
+    .tj-madd-norm { color: #c2410c; }  /* Madd normal (optionnel léger) */
+    .tj-silent { color: #94a3b8; }     /* Lettres muettes / Wasl */
+
+    /* Badge de fin de verset arabe */
+    .ayah-end-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px dashed rgba(100, 116, 139, 0.35);
+      min-width: 3.5rem;
+    }
+
+    /* Toast de notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Impression / PDF propre */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .verse-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+        margin-bottom: 10px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .word-card {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 4px 6px !important;
+        min-width: 3.5rem !important;
+      }
+      .ar-text {
+        font-size: 16pt !important;
+        line-height: 1.5 !important;
+      }
+      .fr-text {
+        font-size: 8.5pt !important;
+        filter: none !important;
+        opacity: 1 !important;
+        border: none !important;
+        border-top: 1px solid #f1f5f9 !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barre de navigation supérieure -->
+  <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-3">
+      <!-- Ligne 1 : Titre + Actions principales -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-200 via-purple-200 to-sky-200 flex items-center justify-center shadow-inner">
+            <span class="font-ar text-xl font-bold text-slate-800" style="direction:rtl;">ق</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-slate-800 leading-tight flex items-center gap-2">
+              Sourate Al-Baqarah
+              <span class="font-ar text-xl font-normal text-purple-800">سُورَةُ البَقَرَةِ</span>
+            </h1>
+            <p class="text-xs text-slate-500">Étude mot à mot • Écriture Uthmani &amp; Tajweed</p>
+          </div>
+        </div>
+
+        <!-- Boutons de modes et outils -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-study" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition flex items-center gap-1.5">
+            <span>👁️</span>
+            <span id="study-label">Mode Étude : Off</span>
+          </button>
+
+          <button id="btn-edit" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition flex items-center gap-1.5">
+            <span>✏️</span>
+            <span id="edit-label">Mode Édition : Off</span>
+          </button>
+
+          <button id="btn-export" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+            ⬇️ Export JSON
+          </button>
+
+          <button id="btn-reset" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100 transition">
+            ↺ Réinitialiser
+          </button>
+
+          <button id="btn-print" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-slate-800 text-white hover:bg-slate-700 transition">
+            🖨️ Imprimer / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Navigation par page du Moushaf + Barre de recherche -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <!-- Sélecteur de page -->
+        <div class="flex items-center gap-2">
+          <button id="btn-prev" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← Page précédente
+          </button>
+
+          <select id="page-select" aria-label="Sélectionner une page du Moushaf"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-300">
+          </select>
+
+          <button id="btn-next" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            Page suivante →
+          </button>
+        </div>
+
+        <!-- Barre de recherche -->
+        <div class="relative flex-1 min-w-[220px] max-w-sm">
+          <input id="search-input" type="search"
+            placeholder="Rechercher un verset (ex. 2:5) ou un mot..."
+            class="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs bg-slate-50 border border-slate-200 text-slate-700 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-purple-300 transition">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bandeau d'information contextuel (Mode Étude / Édition) -->
+  <div id="mode-banner" class="no-print hidden max-w-6xl w-full mx-auto px-4 mt-4">
+    <div id="mode-banner-inner" class="px-4 py-2 rounded-xl text-xs font-medium border"></div>
+  </div>
+
+  <!-- Contenu principal : Versets de la page -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- En-tête de la page du Moushaf -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200/80">
+      <div>
+        <h2 id="current-page-title" class="text-base font-bold text-slate-800"></h2>
+        <p id="current-page-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+      </div>
+      <div id="current-page-ar" class="font-ar text-xl font-bold text-purple-900"></div>
+    </div>
+
+    <!-- Conteneur des versets -->
+    <div id="verses-container" class="flex flex-col gap-5"></div>
+
+    <!-- Message si aucun résultat de recherche -->
+    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200/80">
+      <p class="text-slate-500 text-sm">Aucun verset ni mot ne correspond à votre recherche.</p>
+    </div>
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    /**
+     * Données structurées par page du Moushaf.
+     * Pour ajouter les pages suivantes (Pages 4 à 49), il suffit d'ajouter
+     * de nouveaux objets { mushafPage, title, arTitle, juz, verses: [...] } dans ce tableau.
+     */
+    const MUSHAF_PAGES = [
+      {
+        mushafPage: 2,
+        title: "Page 2 du Moushaf — Versets 2:1 à 2:5",
+        arTitle: "الصفحة ٢ من المصحف",
+        juz: "Juz’ 1",
+        verses: [
+          {
+            id: "2:1",
+            arNum: "١",
+            words: [
+              { ar: "الٓمٓ", html: "ا<span class=\"tj-madd-obl\">لٓ</span><span class=\"tj-madd-obl\">مٓ</span>", fr: "Alif Laam Meem" }
+            ]
+          },
+          {
+            id: "2:2",
+            arNum: "٢",
+            words: [
+              { ar: "ذَٰلِكَ", html: "ذ<span class=\"tj-madd-norm\">َٰ</span>لِكَ", fr: "Ce" },
+              { ar: "ٱلۡكِتَٰبُ", html: "<span class=\"tj-silent\">ٱ</span>لۡكِت<span class=\"tj-madd-norm\">َٰ</span>بُ", fr: "Livre," },
+              { ar: "لَا", html: "ل<span class=\"tj-madd-norm\">َا</span>", fr: "point de" },
+              { ar: "رَيۡبَۛ", html: "رَيۡبَۛ", fr: "doute" },
+              { ar: "فِيهِۛ", html: "ف<span class=\"tj-madd-norm\">ِي</span>هِۛ", fr: "en lui," },
+              { ar: "هُدًى", html: "هُد<span class=\"tj-ghunnah\">ًى</span>", fr: "une guidée" },
+              { ar: "لِّلۡمُتَّقِينَ", html: "لِّلۡمُتَّق<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "pour les pieux" }
+            ]
+          },
+          {
+            id: "2:3",
+            arNum: "٣",
+            words: [
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "Ceux qui" },
+              { ar: "يُؤۡمِنُونَ", html: "يُؤۡمِن<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "croient" },
+              { ar: "بِٱلۡغَيۡبِ", html: "بِ<span class=\"tj-silent\">ٱ</span>لۡغَيۡبِ", fr: "à l'invisible," },
+              { ar: "وَيُقِيمُونَ", html: "وَيُق<span class=\"tj-madd-norm\">ِي</span>م<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "et accomplissent" },
+              { ar: "ٱلصَّلَوٰةَ", html: "<span class=\"tj-silent\">ٱ</span>لصَّل<span class=\"tj-madd-norm\">َوٰ</span>ةَ", fr: "la prière" },
+              { ar: "وَمِمَّا", html: "وَمِ<span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "et de ce que" },
+              { ar: "رَزَقۡنَٰهُمۡ", html: "رَزَ<span class=\"tj-qalqalah\">قۡ</span>ن<span class=\"tj-madd-norm\">َٰ</span>هُمۡ", fr: "Nous leur avons attribué," },
+              { ar: "يُنفِقُونَ", html: "يُ<span class=\"tj-ghunnah\">ن</span>فِق<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils dépensent" }
+            ]
+          },
+          {
+            id: "2:4",
+            arNum: "٤",
+            words: [
+              { ar: "وَٱلَّذِينَ", html: "وَ<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "Et ceux qui" },
+              { ar: "يُؤۡمِنُونَ", html: "يُؤۡمِن<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "croient" },
+              { ar: "بِمَآ", html: "بِم<span class=\"tj-madd-obl\">َآ</span>", fr: "à ce qui" },
+              { ar: "أُنزِلَ", html: "أُ<span class=\"tj-ghunnah\">ن</span>زِلَ", fr: "a été révélé" },
+              { ar: "إِلَيۡكَ", html: "إِلَيۡكَ", fr: "à toi" },
+              { ar: "وَمَآ", html: "وَم<span class=\"tj-madd-obl\">َآ</span>", fr: "et ce qui" },
+              { ar: "أُنزِلَ", html: "أُ<span class=\"tj-ghunnah\">ن</span>زِلَ", fr: "a été révélé" },
+              { ar: "مِن", html: "مِ<span class=\"tj-ghunnah\">ن</span>", fr: "de" },
+              { ar: "قَبۡلِكَ", html: "قَ<span class=\"tj-qalqalah\">بۡ</span>لِكَ", fr: "avant toi" },
+              { ar: "وَبِٱلۡأٓخِرَةِ", html: "وَبِ<span class=\"tj-silent\">ٱ</span>لۡأٓخِرَةِ", fr: "et à l'au-delà" },
+              { ar: "هُمۡ", html: "هُمۡ", fr: "eux" },
+              { ar: "يُوقِنُونَ", html: "ي<span class=\"tj-madd-norm\">ُو</span>قِن<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "croient fermement" }
+            ]
+          },
+          {
+            id: "2:5",
+            arNum: "٥",
+            words: [
+              { ar: "أُوْلَٰٓئِكَ", html: "أُ<span class=\"tj-silent\">وْ</span>ل<span class=\"tj-madd-obl\">َٰٓ</span>ئِكَ", fr: "Ceux-là" },
+              { ar: "عَلَىٰ", html: "عَل<span class=\"tj-madd-norm\">َىٰ</span>", fr: "sont sur" },
+              { ar: "هُدًى", html: "هُد<span class=\"tj-ghunnah\">ًى</span>", fr: "une guidée" },
+              { ar: "مِّن", html: "<span class=\"tj-ghunnah\">مِّ</span>ن", fr: "de" },
+              { ar: "رَّبِّهِمۡۖ", html: "رَّبِّهِمۡۖ", fr: "leur Seigneur" },
+              { ar: "وَأُوْلَٰٓئِكَ", html: "وَأُ<span class=\"tj-silent\">وْ</span>ل<span class=\"tj-madd-obl\">َٰٓ</span>ئِكَ", fr: "et ceux-là" },
+              { ar: "هُمُ", html: "هُمُ", fr: "sont eux" },
+              { ar: "ٱلۡمُفۡلِحُونَ", html: "<span class=\"tj-silent\">ٱ</span>لۡمُفۡلِح<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "les gagnants" }
+            ]
+          }
+        ]
+      },
+      {
+        mushafPage: 3,
+        title: "Page 3 du Moushaf — Versets 2:6 à 2:16",
+        arTitle: "الصفحة ٣ من المصحف",
+        juz: "Juz’ 1",
+        verses: [
+          {
+            id: "2:6",
+            arNum: "٦",
+            words: [
+              { ar: "إِنَّ", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>", fr: "Certes" },
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "ceux qui" },
+              { ar: "كَفَرُواْ", html: "كَفَرُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ont mécru," },
+              { ar: "سَوَآءٌ", html: "سَو<span class=\"tj-madd-obl\">َآ</span>ءٌ", fr: "il est égal" },
+              { ar: "عَلَيۡهِمۡ", html: "عَلَيۡهِمۡ", fr: "pour eux" },
+              { ar: "ءَأَنذَرۡتَهُمۡ", html: "ءَأَ<span class=\"tj-ghunnah\">ن</span>ذَرۡتَهُمۡ", fr: "que tu les avertisses" },
+              { ar: "أَمۡ", html: "أَمۡ", fr: "ou" },
+              { ar: "لَمۡ", html: "لَمۡ", fr: "ne... pas" },
+              { ar: "تُنذِرۡهُمۡ", html: "تُ<span class=\"tj-ghunnah\">ن</span>ذِرۡهُمۡ", fr: "tu les avertisses," },
+              { ar: "لَا", html: "ل<span class=\"tj-madd-norm\">َا</span>", fr: "ne... pas" },
+              { ar: "يُؤۡمِنُونَ", html: "يُؤۡمِن<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils croient" }
+            ]
+          },
+          {
+            id: "2:7",
+            arNum: "٧",
+            words: [
+              { ar: "خَتَمَ", html: "خَتَمَ", fr: "A scellé" },
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah" },
+              { ar: "عَلَىٰ", html: "عَل<span class=\"tj-madd-norm\">َىٰ</span>", fr: "sur" },
+              { ar: "قُلُوبِهِمۡ", html: "قُل<span class=\"tj-madd-norm\">ُو</span>بِهِمۡ", fr: "leurs cœurs" },
+              { ar: "وَعَلَىٰ", html: "وَعَل<span class=\"tj-madd-norm\">َىٰ</span>", fr: "et sur" },
+              { ar: "سَمۡعِهِمۡۖ", html: "سَمۡعِهِمۡۖ", fr: "leur ouïe" },
+              { ar: "وَعَلَىٰٓ", html: "وَعَل<span class=\"tj-madd-obl\">َىٰٓ</span>", fr: "et sur" },
+              { ar: "أَبۡصَٰرِهِمۡ", html: "أَ<span class=\"tj-qalqalah\">بۡ</span>ص<span class=\"tj-madd-norm\">َٰ</span>رِهِمۡ", fr: "leurs yeux" },
+              { ar: "غِشَٰوَةٞۖ", html: "غِش<span class=\"tj-madd-norm\">َٰ</span>وَة<span class=\"tj-ghunnah\">ٞ</span>ۖ", fr: "un voile" },
+              { ar: "وَلَهُمۡ", html: "وَلَهُمۡ", fr: "et pour eux" },
+              { ar: "عَذَابٌ", html: "عَذ<span class=\"tj-madd-norm\">َا</span>بٌ", fr: "un châtiment" },
+              { ar: "عَظِيمٞ", html: "عَظ<span class=\"tj-madd-norm\">ِي</span>مٞ", fr: "immense" }
+            ]
+          },
+          {
+            id: "2:8",
+            arNum: "٨",
+            words: [
+              { ar: "وَمِنَ", html: "وَمِنَ", fr: "Et parmi" },
+              { ar: "ٱلنَّاسِ", html: "<span class=\"tj-silent\">ٱ</span><span class=\"tj-ghunnah\">لنَّ</span><span class=\"tj-madd-norm\">ا</span>سِ", fr: "les gens" },
+              { ar: "مَن", html: "مَ<span class=\"tj-ghunnah\">ن</span>", fr: "certains" },
+              { ar: "يَقُولُ", html: "يَق<span class=\"tj-madd-norm\">ُو</span>لُ", fr: "disent :" },
+              { ar: "ءَامَنَّا", html: "ءَامَ<span class=\"tj-ghunnah\">نَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "« Nous avons cru" },
+              { ar: "بِاللهِ", html: "بِاللهِ", fr: "en Allah" },
+              { ar: "وَبِٱلۡيَوۡمِ", html: "وَبِ<span class=\"tj-silent\">ٱ</span>لۡيَوۡمِ", fr: "et au Jour" },
+              { ar: "ٱلۡأٓخِرِ", html: "<span class=\"tj-silent\">ٱ</span>لۡأٓخِرِ", fr: "Dernier »" },
+              { ar: "وَمَا", html: "وَم<span class=\"tj-madd-norm\">َا</span>", fr: "alors que ne... pas" },
+              { ar: "هُم", html: "هُ<span class=\"tj-ghunnah\">م</span>", fr: "ils" },
+              { ar: "بِمُؤۡمِنِينَ", html: "بِمُؤۡمِن<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "sont croyants" }
+            ]
+          },
+          {
+            id: "2:9",
+            arNum: "٩",
+            words: [
+              { ar: "يُخَٰدِعُونَ", html: "يُخ<span class=\"tj-madd-norm\">َٰ</span>دِع<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "Ils cherchent à tromper" },
+              { ar: "اللهَ", html: "اللهَ", fr: "Allah" },
+              { ar: "وَٱلَّذِينَ", html: "وَ<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "et ceux qui" },
+              { ar: "ءَامَنُواْ", html: "ءَامَنُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ont cru" },
+              { ar: "وَمَا", html: "وَم<span class=\"tj-madd-norm\">َا</span>", fr: "mais ne... pas" },
+              { ar: "يَخۡدَعُونَ", html: "يَخۡدَع<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils trompent" },
+              { ar: "إِلَّآ", html: "إِلَّ<span class=\"tj-madd-obl\">آ</span>", fr: "excepté" },
+              { ar: "أَنفُسَهُمۡ", html: "أَ<span class=\"tj-ghunnah\">ن</span>فُسَهُمۡ", fr: "eux-mêmes" },
+              { ar: "وَمَا", html: "وَم<span class=\"tj-madd-norm\">َا</span>", fr: "et ne... pas" },
+              { ar: "يَشۡعُرُونَ", html: "يَشۡعُر<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils en sont conscients" }
+            ]
+          },
+          {
+            id: "2:10",
+            arNum: "١٠",
+            words: [
+              { ar: "فِي", html: "ف<span class=\"tj-madd-norm\">ِي</span>", fr: "Dans" },
+              { ar: "قُلُوبِهِم", html: "قُل<span class=\"tj-madd-norm\">ُو</span>بِهِ<span class=\"tj-ghunnah\">م</span>", fr: "leurs cœurs" },
+              { ar: "مَّرَضٞ", html: "<span class=\"tj-ghunnah\">مَّ</span>رَض<span class=\"tj-ghunnah\">ٞ</span>", fr: "est une maladie" },
+              { ar: "فَزَادَهُمُ", html: "فَز<span class=\"tj-madd-norm\">َا</span>دَهُمُ", fr: "alors leur a accru" },
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah" },
+              { ar: "مَرَضًاۖ", html: "مَرَض<span class=\"tj-ghunnah\">ًا</span>ۖ", fr: "en maladie" },
+              { ar: "وَلَهُمۡ", html: "وَلَهُمۡ", fr: "et pour eux" },
+              { ar: "عَذَابٌ", html: "عَذ<span class=\"tj-madd-norm\">َا</span>بٌ", fr: "un châtiment" },
+              { ar: "أَلِيمُۢ", html: "أَل<span class=\"tj-madd-norm\">ِي</span>مُ<span class=\"tj-ghunnah\">ۢ</span>", fr: "douloureux" },
+              { ar: "بِمَا", html: "بِم<span class=\"tj-madd-norm\">َا</span>", fr: "pour ce que" },
+              { ar: "كَانُواْ", html: "ك<span class=\"tj-madd-norm\">َا</span>نُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ils étaient" },
+              { ar: "يَكۡذِبُونَ", html: "يَكۡذِب<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "à mentir" }
+            ]
+          },
+          {
+            id: "2:11",
+            arNum: "١١",
+            words: [
+              { ar: "وَإِذَا", html: "وَإِذ<span class=\"tj-madd-norm\">َا</span>", fr: "Et quand" },
+              { ar: "قِيلَ", html: "ق<span class=\"tj-madd-norm\">ِي</span>لَ", fr: "il est dit" },
+              { ar: "لَهُمۡ", html: "لَهُمۡ", fr: "à eux :" },
+              { ar: "لَا", html: "ل<span class=\"tj-madd-norm\">َا</span>", fr: "« Ne" },
+              { ar: "تُفۡسِدُواْ", html: "تُفۡسِدُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "semez pas la corruption" },
+              { ar: "فِي", html: "فِى", fr: "sur" },
+              { ar: "ٱلۡأَرۡضِ", html: "<span class=\"tj-silent\">ٱ</span>لۡأَرۡضِ", fr: "la terre »" },
+              { ar: "قَالُوٓاْ", html: "ق<span class=\"tj-madd-norm\">َا</span>لُ<span class=\"tj-madd-obl\">وٓ</span><span class=\"tj-silent\">اْ</span>", fr: "ils disent :" },
+              { ar: "إِنَّمَا", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>م<span class=\"tj-madd-norm\">َا</span>", fr: "« Seulement" },
+              { ar: "نَحۡنُ", html: "نَحۡنُ", fr: "nous" },
+              { ar: "مُصۡلِحُونَ", html: "مُصۡلِح<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "sommes des réformateurs »" }
+            ]
+          },
+          {
+            id: "2:12",
+            arNum: "١٢",
+            words: [
+              { ar: "أَلَآ", html: "أَل<span class=\"tj-madd-obl\">َآ</span>", fr: "N'est-ce pas !" },
+              { ar: "إِنَّهُمۡ", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>هُمۡ", fr: "Certes eux," },
+              { ar: "هُمُ", html: "هُمُ", fr: "ce sont eux" },
+              { ar: "ٱلۡمُفۡسِدُونَ", html: "<span class=\"tj-silent\">ٱ</span>لۡمُفۡسِد<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "les corrupteurs" },
+              { ar: "وَلَٰكِن", html: "وَل<span class=\"tj-madd-norm\">َٰ</span>كِ<span class=\"tj-ghunnah\">ن</span>", fr: "mais" },
+              { ar: "لَّا", html: "لَّ<span class=\"tj-madd-norm\">ا</span>", fr: "ne... pas" },
+              { ar: "يَشۡعُرُونَ", html: "يَشۡعُر<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils s'en rendent compte" }
+            ]
+          },
+          {
+            id: "2:13",
+            arNum: "١٣",
+            words: [
+              { ar: "وَإِذَا", html: "وَإِذ<span class=\"tj-madd-norm\">َا</span>", fr: "Et quand" },
+              { ar: "قِيلَ", html: "ق<span class=\"tj-madd-norm\">ِي</span>لَ", fr: "il est dit" },
+              { ar: "لَهُمۡ", html: "لَهُمۡ", fr: "à eux :" },
+              { ar: "ءَامِنُواْ", html: "ءَامِنُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "« Croyez" },
+              { ar: "كَمَآ", html: "كَم<span class=\"tj-madd-obl\">َآ</span>", fr: "comme" },
+              { ar: "ءَامَنَ", html: "ءَامَنَ", fr: "ont cru" },
+              { ar: "ٱلنَّاسُ", html: "<span class=\"tj-silent\">ٱ</span><span class=\"tj-ghunnah\">لنَّ</span><span class=\"tj-madd-norm\">ا</span>سُ", fr: "les gens »" },
+              { ar: "قَالُوٓاْ", html: "ق<span class=\"tj-madd-norm\">َا</span>لُ<span class=\"tj-madd-obl\">وٓ</span><span class=\"tj-silent\">اْ</span>", fr: "ils disent :" },
+              { ar: "أَنُؤۡمِنُ", html: "أَنُؤۡمِنُ", fr: "« Croirions-nous" },
+              { ar: "كَمَآ", html: "كَم<span class=\"tj-madd-obl\">َآ</span>", fr: "comme" },
+              { ar: "ءَامَنَ", html: "ءَامَنَ", fr: "ont cru" },
+              { ar: "ٱلسُّفَهَآءُۗ", html: "<span class=\"tj-silent\">ٱ</span>لسُّفَه<span class=\"tj-madd-obl\">َآ</span>ءُۗ", fr: "les faibles d'esprit ? »" },
+              { ar: "أَلَآ", html: "أَل<span class=\"tj-madd-obl\">َآ</span>", fr: "Certes !" },
+              { ar: "إِنَّهُمۡ", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>هُمۡ", fr: "en vérité eux," },
+              { ar: "هُمُ", html: "هُمُ", fr: "ce sont eux" },
+              { ar: "ٱلسُّفَهَآءُ", html: "<span class=\"tj-silent\">ٱ</span>لسُّفَه<span class=\"tj-madd-obl\">َآ</span>ءُ", fr: "les faibles d'esprit" },
+              { ar: "وَلَٰكِن", html: "وَل<span class=\"tj-madd-norm\">َٰ</span>كِ<span class=\"tj-ghunnah\">ن</span>", fr: "mais" },
+              { ar: "لَّا", html: "لَّ<span class=\"tj-madd-norm\">ا</span>", fr: "ne... pas" },
+              { ar: "يَعۡلَمُونَ", html: "يَعۡلَم<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils ne savent pas" }
+            ]
+          },
+          {
+            id: "2:14",
+            arNum: "١٤",
+            words: [
+              { ar: "وَإِذَا", html: "وَإِذ<span class=\"tj-madd-norm\">َا</span>", fr: "Et quand" },
+              { ar: "لَقُواْ", html: "لَقُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ils rencontrent" },
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "ceux qui" },
+              { ar: "ءَامَنُواْ", html: "ءَامَنُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ont cru," },
+              { ar: "قَالُوٓاْ", html: "ق<span class=\"tj-madd-norm\">َا</span>لُ<span class=\"tj-madd-obl\">وٓ</span><span class=\"tj-silent\">اْ</span>", fr: "ils disent :" },
+              { ar: "ءَامَنَّا", html: "ءَامَ<span class=\"tj-ghunnah\">نَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "« Nous avons cru »" },
+              { ar: "وَإِذَا", html: "وَإِذ<span class=\"tj-madd-norm\">َا</span>", fr: "et quand" },
+              { ar: "خَلَوۡاْ", html: "خَلَوۡ<span class=\"tj-silent\">اْ</span>", fr: "ils se retrouvent seuls" },
+              { ar: "إِلَىٰ", html: "إِل<span class=\"tj-madd-norm\">َىٰ</span>", fr: "avec" },
+              { ar: "شَيَٰطِينِهِمۡ", html: "شَي<span class=\"tj-madd-norm\">َٰ</span>ط<span class=\"tj-madd-norm\">ِي</span>نِهِمۡ", fr: "leurs diables," },
+              { ar: "قَالُوٓاْ", html: "ق<span class=\"tj-madd-norm\">َا</span>لُ<span class=\"tj-madd-obl\">وٓ</span><span class=\"tj-silent\">اْ</span>", fr: "ils disent :" },
+              { ar: "إِنَّا", html: "إِ<span class=\"tj-ghunnah\">نَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "« Certes nous" },
+              { ar: "مَعَكُمۡ", html: "مَعَكُمۡ", fr: "sommes avec vous," },
+              { ar: "إِنَّمَا", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>م<span class=\"tj-madd-norm\">َا</span>", fr: "seulement" },
+              { ar: "نَحۡنُ", html: "نَحۡنُ", fr: "nous" },
+              { ar: "مُسۡتَهۡزِءُونَ", html: "مُسۡتَهۡزِء<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "sommes des moqueurs »" }
+            ]
+          },
+          {
+            id: "2:15",
+            arNum: "١٥",
+            words: [
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah" },
+              { ar: "يَسۡتَهۡزِئُ", html: "يَسۡتَهۡزِئُ", fr: "se moque" },
+              { ar: "بِهِمۡ", html: "بِهِمۡ", fr: "d'eux" },
+              { ar: "وَيَمُدُّهُمۡ", html: "وَيَمُدُّهُمۡ", fr: "et les prolonge" },
+              { ar: "فِي", html: "ف<span class=\"tj-madd-norm\">ِي</span>", fr: "dans" },
+              { ar: "طُغۡيَٰنِهِمۡ", html: "طُغۡي<span class=\"tj-madd-norm\">َٰ</span>نِهِمۡ", fr: "leur transgression" },
+              { ar: "يَعۡمَهُونَ", html: "يَعۡمَهُ<span class=\"tj-madd-norm\">و</span>نَ", fr: "ils errent aveuglément" }
+            ]
+          },
+          {
+            id: "2:16",
+            arNum: "١٦",
+            words: [
+              { ar: "أُوْلَٰٓئِكَ", html: "أُ<span class=\"tj-silent\">وْ</span>ل<span class=\"tj-madd-obl\">َٰٓ</span>ئِكَ", fr: "Ceux-là" },
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "sont ceux qui" },
+              { ar: "ٱشۡتَرَوُاْ", html: "<span class=\"tj-silent\">ٱ</span>شۡتَرَوُ<span class=\"tj-silent\">اْ</span>", fr: "ont acheté" },
+              { ar: "ٱلضَّلَٰلَةَ", html: "<span class=\"tj-silent\">ٱ</span>لضَّل<span class=\"tj-madd-norm\">َٰ</span>لَةَ", fr: "l'égarement" },
+              { ar: "بِٱلۡهُدَىٰ", html: "بِ<span class=\"tj-silent\">ٱ</span>لۡهُد<span class=\"tj-madd-norm\">َىٰ</span>", fr: "contre la guidée," },
+              { ar: "فَمَا", html: "فَم<span class=\"tj-madd-norm\">َا</span>", fr: "donc n'a pas" },
+              { ar: "رَبِحَت", html: "رَبِحَت", fr: "profité" },
+              { ar: "تِّجَٰرَتُهُمۡ", html: "تِّج<span class=\"tj-madd-norm\">َٰ</span>رَتُهُمۡ", fr: "leur commerce" },
+              { ar: "وَمَا", html: "وَم<span class=\"tj-madd-norm\">َا</span>", fr: "et n'ont pas" },
+              { ar: "كَانُواْ", html: "ك<span class=\"tj-madd-norm\">َا</span>نُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ils été" },
+              { ar: "مُهۡتَدِينَ", html: "مُهۡتَد<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "bien guidés" }
+            ]
+          }
+        ]
+      },
+      {
+        mushafPage: 4,
+        title: "Page 4 du Moushaf — Versets 2:17 à 2:24",
+        arTitle: "الصفحة ٤ من المصحف",
+        juz: "Juz’ 1",
+        verses: [
+          {
+            id: "2:17",
+            arNum: "١٧",
+            words: [
+              { ar: "مَثَلُهُمۡ", html: "مَثَلُهُمۡ", fr: "Leur exemple" },
+              { ar: "كَمَثَلِ", html: "كَمَثَلِ", fr: "est comme l'exemple" },
+              { ar: "ٱلَّذِي", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>", fr: "de celui qui" },
+              { ar: "ٱسۡتَوۡقَدَ", html: "<span class=\"tj-silent\">ٱ</span>سۡتَوۡقَدَ", fr: "a allumé" },
+              { ar: "نَارٗا", html: "ن<span class=\"tj-madd-norm\">َا</span>ر<span class=\"tj-ghunnah\">ٗا</span>", fr: "un feu" },
+              { ar: "فَلَمَّآ", html: "فَلَ<span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-obl\">آ</span>", fr: "puis lorsque" },
+              { ar: "أَضَآءَتۡ", html: "أَض<span class=\"tj-madd-obl\">َآ</span>ءَتۡ", fr: "il a éclairé" },
+              { ar: "مَا", html: "م<span class=\"tj-madd-norm\">َا</span>", fr: "ce qui" },
+              { ar: "حَوۡلَهُۥ", html: "حَوۡلَهُ<span class=\"tj-madd-norm\">ۥ</span>", fr: "est autour de lui" },
+              { ar: "ذَهَبَ", html: "ذَهَبَ", fr: "a emporté" },
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah" },
+              { ar: "بِنُورِهِمۡ", html: "بِن<span class=\"tj-madd-norm\">ُو</span>رِهِمۡ", fr: "leur lumière" },
+              { ar: "وَتَرَكَهُمۡ", html: "وَتَرَكَهُمۡ", fr: "et les a laissés" },
+              { ar: "فِي", html: "ف<span class=\"tj-madd-norm\">ِي</span>", fr: "dans" },
+              { ar: "ظُلُمَٰتٖ", html: "ظُلُم<span class=\"tj-madd-norm\">َٰ</span>ت<span class=\"tj-ghunnah\">ٖ</span>", fr: "des ténèbres" },
+              { ar: "لَّا", html: "لَّ<span class=\"tj-madd-norm\">ا</span>", fr: "ne... pas" },
+              { ar: "يُبۡصِرُونَ", html: "يُ<span class=\"tj-qalqalah\">بۡ</span>صِر<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils voient" }
+            ]
+          },
+          {
+            id: "2:18",
+            arNum: "١٨",
+            words: [
+              { ar: "صُمُّۢ", html: "صُ<span class=\"tj-ghunnah\">مُّۢ</span>", fr: "Sourds," },
+              { ar: "بُكۡمٌ", html: "بُكۡمٌ", fr: "muets," },
+              { ar: "عُمۡيٞ", html: "عُمۡي<span class=\"tj-ghunnah\">ٞ</span>", fr: "aveugles :" },
+              { ar: "فَهُمۡ", html: "فَهُمۡ", fr: "ils ne" },
+              { ar: "لَا", html: "ل<span class=\"tj-madd-norm\">َا</span>", fr: "peuvent donc" },
+              { ar: "يَرۡجِعُونَ", html: "يَرۡجِع<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "revenir" }
+            ]
+          },
+          {
+            id: "2:19",
+            arNum: "١٩",
+            words: [
+              { ar: "أَوۡ", html: "أَوۡ", fr: "Ou" },
+              { ar: "كَصَيِّبٖ", html: "كَصَيِّب<span class=\"tj-ghunnah\">ٖ</span>", fr: "comme une averse" },
+              { ar: "مِّنَ", html: "<span class=\"tj-ghunnah\">مِّ</span>نَ", fr: "du" },
+              { ar: "ٱلسَّمَآءِ", html: "<span class=\"tj-silent\">ٱ</span>لسَّم<span class=\"tj-madd-obl\">َآ</span>ءِ", fr: "ciel" },
+              { ar: "فِيهِ", html: "ف<span class=\"tj-madd-norm\">ِي</span>هِ", fr: "où il y a" },
+              { ar: "ظُلُمَٰتٞ", html: "ظُلُم<span class=\"tj-madd-norm\">َٰ</span>ت<span class=\"tj-ghunnah\">ٞ</span>", fr: "des ténèbres," },
+              { ar: "وَرَعۡدٞ", html: "وَرَعۡد<span class=\"tj-ghunnah\">ٞ</span>", fr: "du tonnerre" },
+              { ar: "وَبَرۡقٞ", html: "وَبَرۡق<span class=\"tj-ghunnah\">ٞ</span>", fr: "et des éclairs ;" },
+              { ar: "يَجۡعَلُونَ", html: "يَ<span class=\"tj-qalqalah\">جۡ</span>عَل<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils mettent" },
+              { ar: "أَصَٰبِعَهُمۡ", html: "أَص<span class=\"tj-madd-norm\">َٰ</span>بِعَهُمۡ", fr: "leurs doigts" },
+              { ar: "فِيٓ", html: "ف<span class=\"tj-madd-obl\">ِيٓ</span>", fr: "dans" },
+              { ar: "ءَاذَانِهِم", html: "ء<span class=\"tj-madd-norm\">َا</span>ذ<span class=\"tj-madd-norm\">َا</span>نِهِ<span class=\"tj-ghunnah\">م</span>", fr: "leurs oreilles" },
+              { ar: "مِّنَ", html: "<span class=\"tj-ghunnah\">مِّ</span>نَ", fr: "contre" },
+              { ar: "ٱلصَّوَٰعِقِ", html: "<span class=\"tj-silent\">ٱ</span>لصَّو<span class=\"tj-madd-norm\">َٰ</span>عِقِ", fr: "les foudres" },
+              { ar: "حَذَرَ", html: "حَذَرَ", fr: "par crainte de" },
+              { ar: "ٱلۡمَوۡتِۚ", html: "<span class=\"tj-silent\">ٱ</span>لۡمَوۡتِۚ", fr: "la mort." },
+              { ar: "وَاللهُ", html: "وَاللهُ", fr: "Et Allah" },
+              { ar: "مُحِيطُۢ", html: "مُح<span class=\"tj-madd-norm\">ِي</span>طُ<span class=\"tj-ghunnah\">ۢ</span>", fr: "cerne" },
+              { ar: "بِٱلۡكَٰفِرِينَ", html: "بِ<span class=\"tj-silent\">ٱ</span>لۡك<span class=\"tj-madd-norm\">َٰ</span>فِر<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "les mécréants" }
+            ]
+          },
+          {
+            id: "2:20",
+            arNum: "٢٠",
+            words: [
+              { ar: "يَكَادُ", html: "يَك<span class=\"tj-madd-norm\">َا</span>دُ", fr: "Peu s'en faut" },
+              { ar: "ٱلۡبَرۡقُ", html: "<span class=\"tj-silent\">ٱ</span>لۡبَرۡقُ", fr: "que l'éclair" },
+              { ar: "يَخۡطَفُ", html: "يَخۡطَفُ", fr: "n'arrache" },
+              { ar: "أَبۡصَٰرَهُمۡۖ", html: "أَ<span class=\"tj-qalqalah\">بۡ</span>ص<span class=\"tj-madd-norm\">َٰ</span>رَهُمۡۖ", fr: "leur vue ;" },
+              { ar: "كُلَّمَآ", html: "كُلَّم<span class=\"tj-madd-obl\">َآ</span>", fr: "chaque fois que" },
+              { ar: "أَضَآءَ", html: "أَض<span class=\"tj-madd-obl\">َآ</span>ءَ", fr: "il éclaire" },
+              { ar: "لَهُم", html: "لَهُ<span class=\"tj-ghunnah\">م</span>", fr: "pour eux," },
+              { ar: "مَّشَوۡاْ", html: "<span class=\"tj-ghunnah\">مَّ</span>شَوۡ<span class=\"tj-silent\">اْ</span>", fr: "ils marchent" },
+              { ar: "فِيهِ", html: "ف<span class=\"tj-madd-norm\">ِي</span>هِ", fr: "à sa lueur" },
+              { ar: "وَإِذَآ", html: "وَإِذ<span class=\"tj-madd-obl\">َآ</span>", fr: "et lorsque" },
+              { ar: "أَظۡلَمَ", html: "أَظۡلَمَ", fr: "il s'assombrit" },
+              { ar: "عَلَيۡهِمۡ", html: "عَلَيۡهِمۡ", fr: "sur eux," },
+              { ar: "قَامُواْۚ", html: "ق<span class=\"tj-madd-norm\">َا</span>مُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>ۚ", fr: "ils s'arrêtent." },
+              { ar: "وَلَوۡ", html: "وَلَوۡ", fr: "Et si" },
+              { ar: "شَآءَ", html: "ش<span class=\"tj-madd-obl\">َآ</span>ءَ", fr: "avait voulu" },
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah," },
+              { ar: "لَذَهَبَ", html: "لَذَهَبَ", fr: "Il aurait certes ôté" },
+              { ar: "بِسَمۡعِهِمۡ", html: "بِسَمۡعِهِمۡ", fr: "leur ouïe" },
+              { ar: "وَأَبۡصَٰرِهِمۡۚ", html: "وَأَ<span class=\"tj-qalqalah\">بۡ</span>ص<span class=\"tj-madd-norm\">َٰ</span>رِهِمۡۚ", fr: "et leur vue." },
+              { ar: "إِنَّ", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>", fr: "Certes" },
+              { ar: "اللهَ", html: "اللهَ", fr: "Allah" },
+              { ar: "عَلَىٰ", html: "عَل<span class=\"tj-madd-norm\">َىٰ</span>", fr: "sur" },
+              { ar: "كُلِّ", html: "كُلِّ", fr: "toute" },
+              { ar: "شَيۡءٖ", html: "شَيۡء<span class=\"tj-ghunnah\">ٖ</span>", fr: "chose" },
+              { ar: "قَدِيرٞ", html: "قَد<span class=\"tj-madd-norm\">ِي</span>رٞ", fr: "est Omnipotent" }
+            ]
+          },
+          {
+            id: "2:21",
+            arNum: "٢١",
+            words: [
+              { ar: "يَٰٓأَيُّهَا", html: "ي<span class=\"tj-madd-obl\">َٰٓ</span>أَيُّه<span class=\"tj-madd-norm\">َا</span>", fr: "Ô" },
+              { ar: "ٱلنَّاسُ", html: "<span class=\"tj-silent\">ٱ</span><span class=\"tj-ghunnah\">لنَّ</span><span class=\"tj-madd-norm\">ا</span>سُ", fr: "les gens !" },
+              { ar: "ٱعۡبُدُواْ", html: "<span class=\"tj-silent\">ٱ</span>عۡبُدُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "Adorez" },
+              { ar: "رَبَّكُمُ", html: "رَبَّكُمُ", fr: "votre Seigneur," },
+              { ar: "ٱلَّذِي", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>", fr: "qui" },
+              { ar: "خَلَقَكُمۡ", html: "خَلَقَكُمۡ", fr: "vous a créés," },
+              { ar: "وَٱلَّذِينَ", html: "وَ<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "et ceux" },
+              { ar: "مِن", html: "مِ<span class=\"tj-ghunnah\">ن</span>", fr: "d'" },
+              { ar: "قَبۡلِكُمۡ", html: "قَ<span class=\"tj-qalqalah\">بۡ</span>لِكُمۡ", fr: "avant vous," },
+              { ar: "لَعَلَّكُمۡ", html: "لَعَلَّكُمۡ", fr: "afin que vous" },
+              { ar: "تَتَّقُونَ", html: "تَتَّق<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "atteigniez la piété" }
+            ]
+          },
+          {
+            id: "2:22",
+            arNum: "٢٢",
+            words: [
+              { ar: "ٱلَّذِي", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>", fr: "Celui qui" },
+              { ar: "جَعَلَ", html: "جَعَلَ", fr: "a fait" },
+              { ar: "لَكُمُ", html: "لَكُمُ", fr: "pour vous" },
+              { ar: "ٱلۡأَرۡضَ", html: "<span class=\"tj-silent\">ٱ</span>لۡأَرۡضَ", fr: "la terre" },
+              { ar: "فِرَٰشٗا", html: "فِر<span class=\"tj-madd-norm\">َٰ</span>ش<span class=\"tj-ghunnah\">ٗا</span>", fr: "un lit" },
+              { ar: "وَٱلسَّمَآءَ", html: "وَ<span class=\"tj-silent\">ٱ</span>لسَّم<span class=\"tj-madd-obl\">َآ</span>ءَ", fr: "et le ciel" },
+              { ar: "بِنَآءٗ", html: "بِن<span class=\"tj-madd-obl\">َآ</span>ء<span class=\"tj-ghunnah\">ٗ</span>", fr: "un édifice," },
+              { ar: "وَأَنزَلَ", html: "وَأَ<span class=\"tj-ghunnah\">ن</span>زَلَ", fr: "et a fait descendre" },
+              { ar: "مِنَ", html: "مِنَ", fr: "du" },
+              { ar: "ٱلسَّمَآءِ", html: "<span class=\"tj-silent\">ٱ</span>لسَّم<span class=\"tj-madd-obl\">َآ</span>ءِ", fr: "ciel" },
+              { ar: "مَآءٗ", html: "م<span class=\"tj-madd-obl\">َآ</span>ء<span class=\"tj-ghunnah\">ٗ</span>", fr: "une eau" },
+              { ar: "فَأَخۡرَجَ", html: "فَأَخۡرَجَ", fr: "par laquelle Il fait sortir" },
+              { ar: "بِهِۦ", html: "بِهِ<span class=\"tj-madd-norm\">ۦ</span>", fr: "avec elle" },
+              { ar: "مِنَ", html: "مِنَ", fr: "parmi" },
+              { ar: "ٱلثَّمَرَٰتِ", html: "<span class=\"tj-silent\">ٱ</span>لثَّمَر<span class=\"tj-madd-norm\">َٰ</span>تِ", fr: "les fruits" },
+              { ar: "رِزۡقٗا", html: "رِزۡق<span class=\"tj-ghunnah\">ٗا</span>", fr: "en subsistance" },
+              { ar: "لَّكُمۡۖ", html: "لَّكُمۡۖ", fr: "pour vous." },
+              { ar: "فَلَا", html: "فَل<span class=\"tj-madd-norm\">َا</span>", fr: "Ne" },
+              { ar: "تَجۡعَلُواْ", html: "تَ<span class=\"tj-qalqalah\">جۡ</span>عَلُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "donnez donc pas" },
+              { ar: "للهِ", html: "للهِ", fr: "à Allah" },
+              { ar: "أَندَادٗا", html: "أَ<span class=\"tj-ghunnah\">ن</span>د<span class=\"tj-madd-norm\">َا</span>د<span class=\"tj-ghunnah\">ٗا</span>", fr: "des égaux" },
+              { ar: "وَأَنتُمۡ", html: "وَأَ<span class=\"tj-ghunnah\">ن</span>تُمۡ", fr: "alors que vous" },
+              { ar: "تَعۡلَمُونَ", html: "تَعۡلَم<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "savez" }
+            ]
+          },
+          {
+            id: "2:23",
+            arNum: "٢٣",
+            words: [
+              { ar: "وَإِن", html: "وَإِ<span class=\"tj-ghunnah\">ن</span>", fr: "Et si" },
+              { ar: "كُنتُمۡ", html: "كُ<span class=\"tj-ghunnah\">ن</span>تُمۡ", fr: "vous êtes" },
+              { ar: "فِي", html: "ف<span class=\"tj-madd-norm\">ِي</span>", fr: "dans" },
+              { ar: "رَيۡبٖ", html: "رَيۡب<span class=\"tj-ghunnah\">ٖ</span>", fr: "un doute" },
+              { ar: "مِّمَّا", html: "<span class=\"tj-ghunnah\">مِّ</span><span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "sur ce que" },
+              { ar: "نَزَّلۡنَا", html: "نَزَّلۡن<span class=\"tj-madd-norm\">َا</span>", fr: "Nous avons révélé" },
+              { ar: "عَلَىٰ", html: "عَل<span class=\"tj-madd-norm\">َىٰ</span>", fr: "à" },
+              { ar: "عَبۡدِنَا", html: "عَ<span class=\"tj-qalqalah\">بۡ</span>دِن<span class=\"tj-madd-norm\">َا</span>", fr: "Notre serviteur," },
+              { ar: "فَأۡتُواْ", html: "فَأۡتُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "apportez donc" },
+              { ar: "بِسُورَةٖ", html: "بِس<span class=\"tj-madd-norm\">ُو</span>رَة<span class=\"tj-ghunnah\">ٖ</span>", fr: "une sourate" },
+              { ar: "مِّن", html: "<span class=\"tj-ghunnah\">مِّ</span>ن", fr: "de" },
+              { ar: "مِّثۡلِهِۦ", html: "<span class=\"tj-ghunnah\">مِّ</span>ثۡلِهِ<span class=\"tj-madd-norm\">ۦ</span>", fr: "semblable à lui," },
+              { ar: "وَٱدۡعُواْ", html: "وَ<span class=\"tj-silent\">ٱ</span><span class=\"tj-qalqalah\">دۡ</span>عُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "et appelez" },
+              { ar: "شُهَدَآءَكُم", html: "شُهَد<span class=\"tj-madd-obl\">َآ</span>ءَكُ<span class=\"tj-ghunnah\">م</span>", fr: "vos témoins" },
+              { ar: "مِّن", html: "<span class=\"tj-ghunnah\">مِّ</span><span class=\"tj-ghunnah\">ن</span>", fr: "en" },
+              { ar: "دُونِ", html: "د<span class=\"tj-madd-norm\">ُو</span>نِ", fr: "dehors d'" },
+              { ar: "اللهِ", html: "اللهِ", fr: "Allah" },
+              { ar: "إِن", html: "إِ<span class=\"tj-ghunnah\">ن</span>", fr: "si" },
+              { ar: "كُنتُمۡ", html: "كُ<span class=\"tj-ghunnah\">ن</span>تُمۡ", fr: "vous êtes" },
+              { ar: "صَٰدِقِينَ", html: "ص<span class=\"tj-madd-norm\">َٰ</span>دِق<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "véridiques" }
+            ]
+          },
+          {
+            id: "2:24",
+            arNum: "٢٤",
+            words: [
+              { ar: "فَإِن", html: "فَإِ<span class=\"tj-ghunnah\">ن</span>", fr: "Et si" },
+              { ar: "لَّمۡ", html: "لَّمۡ", fr: "vous ne le" },
+              { ar: "تَفۡعَلُواْ", html: "تَفۡعَلُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "faites pas" },
+              { ar: "وَلَن", html: "وَلَ<span class=\"tj-ghunnah\">ن</span>", fr: "et jamais" },
+              { ar: "تَفۡعَلُواْ", html: "تَفۡعَلُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "vous ne le ferez," },
+              { ar: "فَٱتَّقُواْ", html: "فَ<span class=\"tj-silent\">ٱ</span>تَّقُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "craignez alors" },
+              { ar: "ٱلنَّارَ", html: "<span class=\"tj-silent\">ٱ</span><span class=\"tj-ghunnah\">لنَّ</span><span class=\"tj-madd-norm\">ا</span>رَ", fr: "le Feu" },
+              { ar: "ٱلَّتِي", html: "<span class=\"tj-silent\">ٱ</span>لَّت<span class=\"tj-madd-norm\">ِي</span>", fr: "dont" },
+              { ar: "وَقُودُهَا", html: "وَق<span class=\"tj-madd-norm\">ُو</span>دُه<span class=\"tj-madd-norm\">َا</span>", fr: "le combustible sera" },
+              { ar: "ٱلنَّاسُ", html: "<span class=\"tj-silent\">ٱ</span><span class=\"tj-ghunnah\">لنَّ</span><span class=\"tj-madd-norm\">ا</span>سُ", fr: "les gens" },
+              { ar: "وَٱلۡحِجَارَةُۖ", html: "وَ<span class=\"tj-silent\">ٱ</span>لۡحِج<span class=\"tj-madd-norm\">َارَةُ</span>ۖ", fr: "et les pierres," },
+              { ar: "أُعِدَّتۡ", html: "أُعِدَّتۡ", fr: "préparé" },
+              { ar: "لِلۡكَٰفِرِينَ", html: "لِلۡك<span class=\"tj-madd-norm\">َٰ</span>فِر<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "pour les mécréants" }
+            ]
+          }
+        ]
+      },
+      {
+        mushafPage: 5,
+        title: "Page 5 du Moushaf — Versets 2:25 à 2:29",
+        arTitle: "الصفحة ٥ من المصحف",
+        juz: "Juz’ 1",
+        verses: [
+          {
+            id: "2:25",
+            arNum: "٢٥",
+            words: [
+              { ar: "وَبَشِّرِ", html: "وَبَشِّرِ", fr: "Et annonce la bonne nouvelle" },
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "à ceux qui" },
+              { ar: "ءَامَنُواْ", html: "ءَامَنُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ont cru" },
+              { ar: "وَعَمِلُواْ", html: "وَعَمِلُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "et ont accompli" },
+              { ar: "ٱلصَّٰلِحَٰتِ", html: "<span class=\"tj-silent\">ٱ</span>لصَّ<span class=\"tj-madd-norm\">ٰ</span>لِح<span class=\"tj-madd-norm\">َٰ</span>تِ", fr: "les bonnes œuvres" },
+              { ar: "أَنَّ", html: "أَ<span class=\"tj-ghunnah\">نَّ</span>", fr: "qu'il y aura" },
+              { ar: "لَهُمۡ", html: "لَهُمۡ", fr: "pour eux" },
+              { ar: "جَنَّٰتٖ", html: "جَ<span class=\"tj-ghunnah\">نَّ</span><span class=\"tj-madd-norm\">ٰ</span>ت<span class=\"tj-ghunnah\">ٖ</span>", fr: "des jardins" },
+              { ar: "تَجۡرِي", html: "تَ<span class=\"tj-qalqalah\">جۡ</span>ر<span class=\"tj-madd-norm\">ِي</span>", fr: "où coulent" },
+              { ar: "مِن", html: "مِ<span class=\"tj-ghunnah\">ن</span>", fr: "en" },
+              { ar: "تَحۡتِهَا", html: "تَحۡتِه<span class=\"tj-madd-norm\">َا</span>", fr: "dessous" },
+              { ar: "ٱلۡأَنۡهَٰرُۖ", html: "<span class=\"tj-silent\">ٱ</span>لۡأَ<span class=\"tj-ghunnah\">ن</span>ه<span class=\"tj-madd-norm\">َٰ</span>رُۖ", fr: "les rivières." },
+              { ar: "كُلَّمَا", html: "كُلَّم<span class=\"tj-madd-norm\">َا</span>", fr: "Chaque fois qu'" },
+              { ar: "رُزِقُواْ", html: "رُزِقُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ils recevront" },
+              { ar: "مِنۡهَا", html: "مِنۡه<span class=\"tj-madd-norm\">َا</span>", fr: "de là" },
+              { ar: "مِن", html: "مِ<span class=\"tj-ghunnah\">ن</span>", fr: "comme" },
+              { ar: "ثَمَرَةٖ", html: "ثَمَرَة<span class=\"tj-ghunnah\">ٖ</span>", fr: "fruit" },
+              { ar: "رِّزۡقٗا", html: "رِّزۡق<span class=\"tj-ghunnah\">ٗا</span>", fr: "en subsistance," },
+              { ar: "قَالُواْ", html: "ق<span class=\"tj-madd-norm\">َا</span>لُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ils diront :" },
+              { ar: "هَٰذَا", html: "ه<span class=\"tj-madd-norm\">َٰ</span>ذ<span class=\"tj-madd-norm\">َا</span>", fr: "« Ceci est" },
+              { ar: "ٱلَّذِي", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>", fr: "ce que" },
+              { ar: "رُزِقۡنَا", html: "رُزِ<span class=\"tj-qalqalah\">قۡ</span>ن<span class=\"tj-madd-norm\">َا</span>", fr: "nous avons reçu" },
+              { ar: "مِن", html: "مِ<span class=\"tj-ghunnah\">ن</span>", fr: "d'" },
+              { ar: "قَبۡلُۖ", html: "قَ<span class=\"tj-qalqalah\">بۡ</span>لُۖ", fr: "auparavant » ;" },
+              { ar: "وَأُتُواْ", html: "وَأُتُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "et il leur sera donné" },
+              { ar: "بِهِۦ", html: "بِهِ<span class=\"tj-madd-norm\">ۦ</span>", fr: "en cela" },
+              { ar: "مُتَشَٰبِهٗاۖ", html: "مُتَش<span class=\"tj-madd-norm\">َٰ</span>بِه<span class=\"tj-ghunnah\">ٗا</span>ۖ", fr: "des fruits semblables." },
+              { ar: "وَلَهُمۡ", html: "وَلَهُمۡ", fr: "Et ils auront" },
+              { ar: "فِيهَآ", html: "ف<span class=\"tj-madd-norm\">ِي</span>ه<span class=\"tj-madd-obl\">َآ</span>", fr: "là" },
+              { ar: "أَزۡوَٰجٞ", html: "أَزۡو<span class=\"tj-madd-norm\">َٰ</span>ج<span class=\"tj-ghunnah\">ٞ</span>", fr: "des épouses" },
+              { ar: "مُّطَهَّرَةٞۖ", html: "<span class=\"tj-ghunnah\">مُّ</span>طَهَّرَة<span class=\"tj-ghunnah\">ٞ</span>ۖ", fr: "purifiées," },
+              { ar: "وَهُمۡ", html: "وَهُمۡ", fr: "et ils" },
+              { ar: "فِيهَا", html: "ف<span class=\"tj-madd-norm\">ِي</span>ه<span class=\"tj-madd-norm\">َا</span>", fr: "y" },
+              { ar: "خَٰلِدُونَ", html: "خ<span class=\"tj-madd-norm\">َٰ</span>لِد<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "demeureront éternellement" }
+            ]
+          },
+          {
+            id: "2:26",
+            arNum: "٢٦",
+            words: [
+              { ar: "إِنَّ", html: "إِ<span class=\"tj-ghunnah\">نَّ</span>", fr: "Certes" },
+              { ar: "اللهَ", html: "اللهَ", fr: "Allah" },
+              { ar: "لَا", html: "ل<span class=\"tj-madd-norm\">َا</span>", fr: "n'a pas honte" },
+              { ar: "يَسۡتَحۡيِۦٓ", html: "يَسۡتَحۡيِ<span class=\"tj-madd-obl\">ۦٓ</span>", fr: "de citer" },
+              { ar: "أَن", html: "أَ<span class=\"tj-ghunnah\">ن</span>", fr: "en" },
+              { ar: "يَضۡرِبَ", html: "يَضۡرِبَ", fr: "exemple" },
+              { ar: "مَثَلٗا", html: "مَثَل<span class=\"tj-ghunnah\">ٗا</span>", fr: "une parabole" },
+              { ar: "مَّا", html: "<span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "telle qu'" },
+              { ar: "بَعُوضَةٗ", html: "بَع<span class=\"tj-madd-norm\">ُو</span>ضَة<span class=\"tj-ghunnah\">ٗ</span>", fr: "un moustique" },
+              { ar: "فَمَا", html: "فَم<span class=\"tj-madd-norm\">َا</span>", fr: "ou quoi que ce soit" },
+              { ar: "فَوۡقَهَاۚ", html: "فَوۡقَه<span class=\"tj-madd-norm\">َا</span>ۚ", fr: "au-dessus." },
+              { ar: "فَأَمَّا", html: "فَأَ<span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "Quant à" },
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "ceux qui" },
+              { ar: "ءَامَنُواْ", html: "ءَامَنُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ont cru," },
+              { ar: "فَيَعۡلَمُونَ", html: "فَيَعۡلَم<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils savent" },
+              { ar: "أَنَّهُ", html: "أَ<span class=\"tj-ghunnah\">نَّ</span>هُ", fr: "que c'est" },
+              { ar: "ٱلۡحَقُّ", html: "<span class=\"tj-silent\">ٱ</span>لۡحَقُّ", fr: "la vérité" },
+              { ar: "مِن", html: "مِ<span class=\"tj-ghunnah\">ن</span>", fr: "de" },
+              { ar: "رَّبِّهِمۡۖ", html: "رَّبِّهِمۡۖ", fr: "leur Seigneur." },
+              { ar: "وَأَمَّا", html: "وَأَ<span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "Et quant à" },
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "ceux qui" },
+              { ar: "كَفَرُواْ", html: "كَفَرُ<span class=\"tj-madd-norm\">و</span><span class=\"tj-silent\">اْ</span>", fr: "ont mécru," },
+              { ar: "فَيَقُولُونَ", html: "فَيَق<span class=\"tj-madd-norm\">ُو</span>ل<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "ils disent :" },
+              { ar: "مَاذَآ", html: "م<span class=\"tj-madd-norm\">َا</span>ذ<span class=\"tj-madd-obl\">َآ</span>", fr: "« Qu'a" },
+              { ar: "أَرَادَ", html: "أَر<span class=\"tj-madd-norm\">َا</span>دَ", fr: "voulu" },
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah" },
+              { ar: "بِهَٰذَا", html: "بِه<span class=\"tj-madd-norm\">َٰ</span>ذ<span class=\"tj-madd-norm\">َا</span>", fr: "par cet" },
+              { ar: "مَثَلٗاۘ", html: "مَثَل<span class=\"tj-ghunnah\">ٗا</span>ۘ", fr: "exemple ? »" },
+              { ar: "يُضِلُّ", html: "يُضِلُّ", fr: "Il égare" },
+              { ar: "بِهِۦ", html: "بِهِ<span class=\"tj-madd-norm\">ۦ</span>", fr: "par cela" },
+              { ar: "كَثِيرٗا", html: "كَث<span class=\"tj-madd-norm\">ِي</span>ر<span class=\"tj-ghunnah\">ٗا</span>", fr: "beaucoup" },
+              { ar: "وَيَهۡدِي", html: "وَيَهۡد<span class=\"tj-madd-norm\">ِي</span>", fr: "et guide" },
+              { ar: "بِهِۦ", html: "بِهِ<span class=\"tj-madd-norm\">ۦ</span>", fr: "par cela" },
+              { ar: "كَثِيرٗاۚ", html: "كَث<span class=\"tj-madd-norm\">ِي</span>ر<span class=\"tj-ghunnah\">ٗا</span>ۚ", fr: "beaucoup." },
+              { ar: "وَمَا", html: "وَم<span class=\"tj-madd-norm\">َا</span>", fr: "Et Il n'" },
+              { ar: "يُضِلُّ", html: "يُضِلُّ", fr: "égare" },
+              { ar: "بِهِۦٓ", html: "بِهِ<span class=\"tj-madd-obl\">ۦٓ</span>", fr: "par cela" },
+              { ar: "إِلَّا", html: "إِلَّ<span class=\"tj-madd-norm\">ا</span>", fr: "que" },
+              { ar: "ٱلۡفَٰسِقِينَ", html: "<span class=\"tj-silent\">ٱ</span>لۡف<span class=\"tj-madd-norm\">َٰ</span>سِق<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "les pervers" }
+            ]
+          },
+          {
+            id: "2:27",
+            arNum: "٢٧",
+            words: [
+              { ar: "ٱلَّذِينَ", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>نَ", fr: "Ceux qui" },
+              { ar: "يَنقُضُونَ", html: "يَ<span class=\"tj-ghunnah\">ن</span>قُض<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "rompent" },
+              { ar: "عَهۡدَ", html: "عَهۡدَ", fr: "le pacte" },
+              { ar: "اللهِ", html: "اللهِ", fr: "d'Allah" },
+              { ar: "مِنۢ", html: "مِ<span class=\"tj-ghunnah\">نۢ</span>", fr: "après" },
+              { ar: "بَعۡدِ", html: "بَعۡدِ", fr: "l'avoir" },
+              { ar: "مِيثَٰقِهِۦ", html: "م<span class=\"tj-madd-norm\">ِي</span>ث<span class=\"tj-madd-norm\">َٰ</span>قِهِ<span class=\"tj-madd-norm\">ۦ</span>", fr: "ratifié," },
+              { ar: "وَيَقۡطَعُونَ", html: "وَيَ<span class=\"tj-qalqalah\">قۡ</span>طَع<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "et coupent" },
+              { ar: "مَآ", html: "م<span class=\"tj-madd-obl\">َآ</span>", fr: "ce qu'" },
+              { ar: "أَمَرَ", html: "أَمَرَ", fr: "a ordonné" },
+              { ar: "اللهُ", html: "اللهُ", fr: "Allah" },
+              { ar: "بِهِۦٓ", html: "بِهِ<span class=\"tj-madd-obl\">ۦٓ</span>", fr: "de" },
+              { ar: "أَن", html: "أَ<span class=\"tj-ghunnah\">ن</span>", fr: "unir," },
+              { ar: "يُوصَلَ", html: "ي<span class=\"tj-madd-norm\">ُو</span>صَلَ", fr: "d'être joint," },
+              { ar: "وَيُفۡسِدُونَ", html: "وَيُفۡسِد<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "et sèment la corruption" },
+              { ar: "فِي", html: "ف<span class=\"tj-madd-norm\">ِي</span>", fr: "sur" },
+              { ar: "ٱلۡأَرۡضِۚ", html: "<span class=\"tj-silent\">ٱ</span>لۡأَرۡضِۚ", fr: "la terre." },
+              { ar: "أُوْلَٰٓئِكَ", html: "أُ<span class=\"tj-silent\">وْ</span>ل<span class=\"tj-madd-obl\">َٰٓ</span>ئِكَ", fr: "Ceux-là" },
+              { ar: "هُمُ", html: "هُمُ", fr: "sont eux" },
+              { ar: "ٱلۡخَٰسِرُونَ", html: "<span class=\"tj-silent\">ٱ</span>لۡخ<span class=\"tj-madd-norm\">َٰ</span>سِر<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "les perdants" }
+            ]
+          },
+          {
+            id: "2:28",
+            arNum: "٢٨",
+            words: [
+              { ar: "كَيۡفَ", html: "كَيۡفَ", fr: "Comment" },
+              { ar: "تَكۡفُرُونَ", html: "تَكۡفُر<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "mécroyez-vous" },
+              { ar: "بِاللهِ", html: "بِاللهِ", fr: "en Allah" },
+              { ar: "وَكُنتُمۡ", html: "وَكُ<span class=\"tj-ghunnah\">ن</span>تُمۡ", fr: "alors que vous étiez" },
+              { ar: "أَمۡوَٰتٗا", html: "أَمۡو<span class=\"tj-madd-norm\">َٰ</span>ت<span class=\"tj-ghunnah\">ٗا</span>", fr: "morts," },
+              { ar: "فَأَحۡيَٰكُمۡۖ", html: "فَأَحۡي<span class=\"tj-madd-norm\">َٰ</span>كُمۡۖ", fr: "puis Il vous a donné la vie ?" },
+              { ar: "ثُمَّ", html: "ثُ<span class=\"tj-ghunnah\">مَّ</span>", fr: "Ensuite" },
+              { ar: "يُمِيتُكُمۡ", html: "يُم<span class=\"tj-madd-norm\">ِي</span>تُكُمۡ", fr: "Il vous fera mourir," },
+              { ar: "ثُمَّ", html: "ثُ<span class=\"tj-ghunnah\">مَّ</span>", fr: "ensuite" },
+              { ar: "يُحۡيِيكُمۡ", html: "يُحۡي<span class=\"tj-madd-norm\">ِي</span>كُمۡ", fr: "Il vous fera revivre," },
+              { ar: "ثُمَّ", html: "ثُ<span class=\"tj-ghunnah\">مَّ</span>", fr: "ensuite" },
+              { ar: "إِلَيۡهِ", html: "إِلَيۡهِ", fr: "vers Lui" },
+              { ar: "تُرۡجَعُونَ", html: "تُرۡجَع<span class=\"tj-madd-norm\">ُو</span>نَ", fr: "vous serez ramenés" }
+            ]
+          },
+          {
+            id: "2:29",
+            arNum: "٢٩",
+            words: [
+              { ar: "هُوَ", html: "هُوَ", fr: "C'est Lui" },
+              { ar: "ٱلَّذِي", html: "<span class=\"tj-silent\">ٱ</span>لَّذ<span class=\"tj-madd-norm\">ِي</span>", fr: "qui" },
+              { ar: "خَلَقَ", html: "خَلَقَ", fr: "a créé" },
+              { ar: "لَكُم", html: "لَكُ<span class=\"tj-ghunnah\">م</span>", fr: "pour vous" },
+              { ar: "مَّا", html: "<span class=\"tj-ghunnah\">مَّ</span><span class=\"tj-madd-norm\">ا</span>", fr: "ce qui" },
+              { ar: "فِي", html: "ف<span class=\"tj-madd-norm\">ِي</span>", fr: "est dans" },
+              { ar: "ٱلۡأَرۡضِ", html: "<span class=\"tj-silent\">ٱ</span>لۡأَرۡضِ", fr: "la terre" },
+              { ar: "جَمِيعٗا", html: "جَم<span class=\"tj-madd-norm\">ِي</span>ع<span class=\"tj-ghunnah\">ٗا</span>", fr: "entièrement," },
+              { ar: "ثُمَّ", html: "ثُ<span class=\"tj-ghunnah\">مَّ</span>", fr: "puis" },
+              { ar: "ٱسۡتَوَىٰٓ", html: "<span class=\"tj-silent\">ٱ</span>سۡتَو<span class=\"tj-madd-obl\">َىٰٓ</span>", fr: "Il s'est tourné" },
+              { ar: "إِلَى", html: "إِلَى", fr: "vers" },
+              { ar: "ٱلسَّمَآءِ", html: "<span class=\"tj-silent\">ٱ</span>لسَّم<span class=\"tj-madd-obl\">َآ</span>ءِ", fr: "le ciel" },
+              { ar: "فَسَوَّىٰهُنَّ", html: "فَسَوَّ<span class=\"tj-madd-norm\">ٰ</span>هُ<span class=\"tj-ghunnah\">نَّ</span>", fr: "et en fit" },
+              { ar: "سَبۡعَ", html: "سَ<span class=\"tj-qalqalah\">بۡ</span>عَ", fr: "sept" },
+              { ar: "سَمَٰوَٰتٖۚ", html: "سَم<span class=\"tj-madd-norm\">َٰ</span>و<span class=\"tj-madd-norm\">َٰ</span>ت<span class=\"tj-ghunnah\">ٖ</span>ۚ", fr: "cieux." },
+              { ar: "وَهُوَ", html: "وَهُوَ", fr: "Et Il est" },
+              { ar: "بِكُلِّ", html: "بِكُلِّ", fr: "de toute" },
+              { ar: "شَيۡءٍ", html: "شَيۡءٍ", fr: "chose" },
+              { ar: "عَلِيمٞ", html: "عَل<span class=\"tj-madd-norm\">ِي</span>مٞ", fr: "Omniscient" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "baqarah_mot_a_mot_custom_fr_v1";
+
+    // État de l'application
+    let currentPageIndex = 0;
+    let studyMode = false;
+    let editMode = false;
+    let searchQuery = "";
+    let customTranslations = loadCustomTranslations();
+
+    // Éléments du DOM
+    const pageSelect = document.getElementById("page-select");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnStudy = document.getElementById("btn-study");
+    const btnEdit = document.getElementById("btn-edit");
+    const btnExport = document.getElementById("btn-export");
+    const btnReset = document.getElementById("btn-reset");
+    const btnPrint = document.getElementById("btn-print");
+    const searchInput = document.getElementById("search-input");
+    const versesContainer = document.getElementById("verses-container");
+    const emptyState = document.getElementById("empty-state");
+    const currentPageTitle = document.getElementById("current-page-title");
+    const currentPageSubtitle = document.getElementById("current-page-subtitle");
+    const currentPageAr = document.getElementById("current-page-ar");
+    const modeBanner = document.getElementById("mode-banner");
+    const modeBannerInner = document.getElementById("mode-banner-inner");
+    const toast = document.getElementById("toast");
+
+    function loadCustomTranslations() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCustomTranslations() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customTranslations));
+      } catch (e) {
+        showToast("Impossible de sauvegarder dans le navigateur.");
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function getWordTranslation(verseId, wordIdx, defaultFr) {
+      const key = `${verseId}:${wordIdx}`;
+      return Object.prototype.hasOwnProperty.call(customTranslations, key)
+        ? customTranslations[key]
+        : defaultFr;
+    }
+
+    function populatePageSelect() {
+      pageSelect.innerHTML = "";
+      MUSHAF_PAGES.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `Page ${p.mushafPage} (${p.verses[0].id}–${p.verses[p.verses.length - 1].id})`;
+        pageSelect.appendChild(opt);
+      });
+      pageSelect.value = String(currentPageIndex);
+    }
+
+    function updateBanner() {
+      if (editMode) {
+        modeBanner.classList.remove("hidden");
+        modeBannerInner.className = "px-4 py-2 rounded-xl text-xs font-medium border bg-amber-50 border-amber-200 text-amber-900";
+        modeBannerInner.textContent = "Mode Édition actif : cliquez sur n'importe quelle traduction française pour la modifier. Sauvegarde automatique activée.";
+      } else if (studyMode) {
+        modeBanner.classList.remove("hidden");
+        modeBannerInner.className = "px-4 py-2 rounded-xl text-xs font-medium border bg-sky-50 border-sky-200 text-sky-900";
+        modeBannerInner.textContent = "Mode Étude actif : les traductions sont floutées. Survolez ou cliquez sur un mot pour révéler son sens.";
+      } else {
+        modeBanner.classList.add("hidden");
+      }
+    }
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+      let versesToRender = [];
+
+      if (q) {
+        // Recherche globale sur toutes les pages
+        MUSHAF_PAGES.forEach((page) => {
+          page.verses.forEach((v) => {
+            const matchId = v.id.toLowerCase().includes(q);
+            const matchWord = v.words.some((w, idx) => {
+              const fr = getWordTranslation(v.id, idx, w.fr).toLowerCase();
+              return fr.includes(q) || w.ar.includes(q);
+            });
+            if (matchId || matchWord) {
+              versesToRender.push({ verse: v, mushafPage: page.mushafPage });
+            }
+          });
+        });
+        currentPageTitle.textContent = `Résultats de recherche pour « ${searchQuery} »`;
+        currentPageSubtitle.textContent = `${versesToRender.length} verset(s) trouvé(s)`;
+        currentPageAr.textContent = "";
+      } else {
+        const page = MUSHAF_PAGES[currentPageIndex];
+        currentPageTitle.textContent = page.title;
+        currentPageSubtitle.textContent = `${page.juz} • Cliquez sur « Mode Étude » pour vous tester ou « Mode Édition » pour personnaliser`;
+        currentPageAr.textContent = page.arTitle;
+        versesToRender = page.verses.map((v) => ({ verse: v, mushafPage: page.mushafPage }));
+      }
+
+      btnPrev.disabled = !!q || currentPageIndex === 0;
+      btnNext.disabled = !!q || currentPageIndex === MUSHAF_PAGES.length - 1;
+      pageSelect.value = String(currentPageIndex);
+
+      versesContainer.innerHTML = "";
+
+      if (versesToRender.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      versesToRender.forEach((item, index) => {
+        const { verse, mushafPage } = item;
+        const pastelClass = `pastel-${index % 4}`;
+
+        const card = document.createElement("article");
+        card.className = `verse-card ${pastelClass} border-2 rounded-2xl p-4 sm:p-5 shadow-sm transition`;
+
+        // En-tête du verset
+        const meta = document.createElement("div");
+        meta.className = "flex items-center justify-between mb-3";
+        meta.innerHTML = `
+          <span class="verse-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border">
+            Verset ${verse.id}
+          </span>
+          ${q ? `<span class="text-[11px] font-medium text-slate-500">Page ${mushafPage}</span>` : ""}
+        `;
+        card.appendChild(meta);
+
+        // Flux RTL mot-à-mot
+        const stream = document.createElement("div");
+        stream.className = "word-stream";
+
+        verse.words.forEach((w, wIdx) => {
+          const wordCard = document.createElement("div");
+          wordCard.className = "word-card";
+
+          const arEl = document.createElement("div");
+          arEl.className = "ar-text";
+          arEl.setAttribute("lang", "ar");
+          arEl.innerHTML = w.html || w.ar;
+
+          const frEl = document.createElement("div");
+          frEl.className = "fr-text";
+          frEl.textContent = getWordTranslation(verse.id, wIdx, w.fr);
+
+          if (editMode) {
+            frEl.contentEditable = "true";
+            frEl.spellcheck = false;
+            frEl.addEventListener("input", () => {
+              customTranslations[`${verse.id}:${wIdx}`] = frEl.textContent.trim();
+              saveCustomTranslations();
+            });
+            frEl.addEventListener("blur", () => {
+              showToast(`Verset ${verse.id} sauvegardé`);
+            });
+          } else if (studyMode) {
+            wordCard.addEventListener("click", () => {
+              wordCard.classList.toggle("revealed");
+            });
+          }
+
+          wordCard.appendChild(arEl);
+          wordCard.appendChild(frEl);
+          stream.appendChild(wordCard);
+        });
+
+        // Badge de fin de verset
+        const endBadge = document.createElement("div");
+        endBadge.className = "ayah-end-badge";
+        endBadge.innerHTML = `
+          <span class="font-ar text-xl font-bold text-slate-700 leading-none">${verse.arNum}</span>
+          <span class="text-[10px] font-semibold text-slate-500 mt-1">(${verse.id.split(":")[1]})</span>
+        `;
+        stream.appendChild(endBadge);
+
+        card.appendChild(stream);
+        versesContainer.appendChild(card);
+      });
+    }
+
+    // Écouteurs d'événements
+    pageSelect.addEventListener("change", (e) => {
+      searchQuery = "";
+      searchInput.value = "";
+      currentPageIndex = parseInt(e.target.value, 10) || 0;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentPageIndex > 0) {
+        currentPageIndex--;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentPageIndex < MUSHAF_PAGES.length - 1) {
+        currentPageIndex++;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    btnStudy.addEventListener("click", () => {
+      studyMode = !studyMode;
+      if (studyMode && editMode) {
+        editMode = false;
+        document.body.classList.remove("edit-mode");
+        document.getElementById("edit-label").textContent = "Mode Édition : Off";
+      }
+      document.body.classList.toggle("study-mode", studyMode);
+      document.getElementById("study-label").textContent = `Mode Étude : ${studyMode ? "On" : "Off"}`;
+      updateBanner();
+      render();
+    });
+
+    btnEdit.addEventListener("click", () => {
+      editMode = !editMode;
+      if (editMode && studyMode) {
+        studyMode = false;
+        document.body.classList.remove("study-mode");
+        document.getElementById("study-label").textContent = "Mode Étude : Off";
+      }
+      document.body.classList.toggle("edit-mode", editMode);
+      document.getElementById("edit-label").textContent = `Mode Édition : ${editMode ? "On" : "Off"}`;
+      updateBanner();
+      render();
+    });
+
+    btnExport.addEventListener("click", () => {
+      const exportData = MUSHAF_PAGES.map((page) => ({
+        ...page,
+        verses: page.verses.map((v) => ({
+          ...v,
+          words: v.words.map((w, idx) => ({
+            ...w,
+            fr: getWordTranslation(v.id, idx, w.fr)
+          }))
+        }))
+      }));
+
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sourate_al_baqarah_mot_a_mot.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Fichier JSON exporté !");
+    });
+
+    btnReset.addEventListener("click", () => {
+      customTranslations = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      render();
+      showToast("Traductions d'origine restaurées.");
+    });
+
+    btnPrint.addEventListener("click", () => {
+      window.print();
+    });
+
+    // Initialisation
+    populatePageSelect();
+    render();
+  </script>
+</body>
+</html>
