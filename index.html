@@ -1,585 +1,565 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sourate Al-Baqarah — Mot à Mot</title>
+  <title>Sourate Al-Baqarah — Mot à Mot (Moushaf)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #475569;
-
-      --rose-bg: #fff1f2;
-      --rose-border: #fecdd3;
-      --mint-bg: #ecfdf5;
-      --mint-border: #a7f3d0;
-      --sky-bg: #f0f9ff;
-      --sky-border: #bae6fd;
-      --lavender-bg: #f5f3ff;
-      --lavender-border: #ddd6fe;
+      --bg: #faf9f7;
+      --ink: #1f2421;
+      --muted: #5f6662;
+      --border: #e5dfd5;
+      --rose: #fdf0f2;
+      --rose-b: #eccfd4;
+      --mint: #eef8f3;
+      --mint-b: #c7e6d6;
+      --sky: #eef5fc;
+      --sky-b: #c7dcf3;
+      --lavender: #f4effc;
+      --lavender-b: #dad0f2;
+      --peach: #fdf4eb;
+      --peach-b: #f0d7be;
+      --tajweed-ghunna: #1b8a5a;
+      --tajweed-madd: #b84a8c;
+      --tajweed-qalqala: #246bb2;
+      --tajweed-ikhfa: #c47a1a;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       line-height: 1.5;
     }
 
-    header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(250, 249, 247, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1rem;
+      padding: 12px 16px;
     }
 
-    .header-inner {
-      max-width: 1100px;
+    .topbar-inner {
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
 
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: baseline;
+      gap: 10px;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: #0f172a;
     }
 
     .brand span {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 8px;
       align-items: center;
     }
 
     button, select, input[type="search"] {
-      font-family: inherit;
-      font-size: 0.85rem;
-      border-radius: 8px;
+      font: inherit;
+      font-size: 0.88rem;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0.45rem 0.75rem;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 11px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     input[type="search"] {
+      width: 190px;
       cursor: text;
-      min-width: 170px;
-    }
-
-    button:hover, select:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
     }
 
     button.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
     }
 
-    main {
-      max-width: 1100px;
-      margin: 1.25rem auto 3rem;
-      padding: 0 1rem;
+    .container {
+      max-width: 1080px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
     }
 
-    .page-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      padding: 0.75rem 1rem;
-      background: var(--surface);
+    .status-banner {
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .page-meta strong {
-      color: #0f172a;
+    .mushaf-page {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+      page-break-before: always;
+      break-before: page;
     }
 
-    .badge {
-      display: inline-block;
-      background: #f1f5f9;
-      color: #334155;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .mushaf-page:first-of-type {
+      page-break-before: auto;
+      break-before: auto;
     }
 
-    .verse-card {
-      border-radius: 14px;
-      padding: 1.15rem 1.25rem;
-      margin-bottom: 1rem;
-      border: 1px solid transparent;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-
-    .theme-rose { background: var(--rose-bg); border-color: var(--rose-border); }
-    .theme-mint { background: var(--mint-bg); border-color: var(--mint-border); }
-    .theme-sky { background: var(--sky-bg); border-color: var(--sky-border); }
-    .theme-lavender { background: var(--lavender-bg); border-color: var(--lavender-border); }
-
-    .verse-header {
+    .page-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.85rem;
-    }
-
-    .verse-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.15rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      font-size: 0.8rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
       font-weight: 600;
-      color: #334155;
     }
 
-    .words-grid {
+    .page-footer-marker {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .verse-frame {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .theme-rose     { background: var(--rose); border-color: var(--rose-b); }
+    .theme-mint     { background: var(--mint); border-color: var(--mint-b); }
+    .theme-sky      { background: var(--sky); border-color: var(--sky-b); }
+    .theme-lavender { background: var(--lavender); border-color: var(--lavender-b); }
+    .theme-peach    { background: var(--peach); border-color: var(--peach-b); }
+
+    .verse-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .verse-badge {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .words-flow {
       display: flex;
       flex-wrap: wrap;
-      direction: rtl;
-      gap: 0.6rem 0.45rem;
-      align-items: flex-start;
+      flex-direction: row-reverse;
+      gap: 10px;
+      align-items: stretch;
     }
 
-    .word-box {
+    .word-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 82px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      padding: 0.35rem 0.5rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      min-width: 68px;
-      transition: background 0.15s ease;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .word-box:hover {
-      background: rgba(255, 255, 255, 0.95);
-    }
-
-    .ar {
-      font-family: 'Scheherazade New', 'Amiri Quran', serif;
-      font-size: 1.85rem;
-      line-height: 1.9;
-      color: #0f172a;
+    .ar-word {
+      font-family: "Amiri", serif;
+      font-size: 1.75rem;
+      line-height: 1.45;
       direction: rtl;
-      user-select: text;
+      unicode-bidi: isolate;
+      color: var(--ink);
     }
 
-    .fr {
-      direction: ltr;
-      font-size: 0.78rem;
-      color: #334155;
-      margin-top: 0.1rem;
-      line-height: 1.25;
-      max-width: 140px;
-      padding: 0.12rem 0.25rem;
-      border-radius: 4px;
+    .fr-gloss {
+      font-size: 0.84rem;
+      color: #2c332f;
+      text-align: center;
+      min-height: 1.3em;
+      padding: 2px 4px;
+      border-radius: 6px;
+      width: 100%;
     }
 
-    body.study-mode .fr {
+    .study-hidden .fr-gloss {
       color: transparent;
-      background: #e2e8f0;
-      cursor: pointer;
+      background: rgba(31, 36, 33, 0.09);
       user-select: none;
     }
 
-    body.study-mode .word-box:hover .fr,
-    body.study-mode .word-box.revealed .fr {
-      color: #0f172a;
+    .study-hidden .word-card.revealed .fr-gloss {
+      color: #2c332f;
       background: transparent;
     }
 
-    body.edit-mode .fr {
-      background: #ffffff;
-      outline: 1px dashed #94a3b8;
+    .edit-mode .fr-gloss {
+      outline: 1px dashed #6b7280;
+      background: #fffbeb;
       cursor: text;
     }
 
-    .nav-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 1.5rem;
-      gap: 0.75rem;
-    }
-
-    .status {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      color: var(--muted);
-    }
+    .tj-ghunna { color: var(--tajweed-ghunna); }
+    .tj-madd   { color: var(--tajweed-madd); }
+    .tj-qalqala{ color: var(--tajweed-qalqala); }
+    .tj-ikhfa  { color: var(--tajweed-ikhfa); }
 
     @media print {
-      header, .nav-bottom, .controls { display: none !important; }
-      body { background: #ffffff; }
-      main { max-width: 100%; margin: 0; padding: 0; }
-      .page-meta { border: none; padding: 0 0 0.5rem 0; }
-      .verse-card { break-inside: auto; page-break-inside: auto; }
-      .word-box { break-inside: avoid; background: rgba(255, 255, 255, 0.85); }
+      .topbar, .status-banner { display: none !important; }
+      body { background: #fff; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .mushaf-page { border: none; border-radius: 0; padding: 8px 0; margin: 0; }
+      @page { margin: 12mm; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
         <h1>Sourate Al-Baqarah — Mot à Mot</h1>
-        <span>Édition interactive arabe / français • Navigation par page du Moushaf</span>
+        <span id="loaded-summary">Chargement…</span>
       </div>
       <div class="controls">
-        <button id="prevBtn" title="Page précédente">← Précédente</button>
-        <select id="pageSelect" aria-label="Choisir une page du Moushaf"></select>
-        <button id="nextBtn" title="Page suivante">Suivante →</button>
-        <input type="search" id="searchInput" placeholder="Rechercher un mot / verset..." />
-        <button id="studyBtn">Mode Étude</button>
-        <button id="editBtn">Mode Édition</button>
-        <button id="exportBtn">Export JSON</button>
-        <button id="resetBtn">Réinitialiser</button>
-        <button id="printBtn">Imprimer / PDF</button>
+        <button id="prev-page" type="button">← Page préc.</button>
+        <select id="page-select" aria-label="Choisir une page du Moushaf"></select>
+        <button id="next-page" type="button">Page suiv. →</button>
+        <button id="all-pages-btn" type="button">Toutes les pages</button>
+        <input id="search-input" type="search" placeholder="Rechercher FR / n°…" />
+        <button id="study-btn" type="button">Mode Étude</button>
+        <button id="edit-btn" type="button">Mode Édition</button>
+        <button id="export-btn" type="button">Export JSON</button>
+        <button id="reset-btn" type="button">Réinit.</button>
+        <button id="print-btn" type="button">PDF / Imprimer</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="page-meta">
-      <div>
-        <strong id="pageTitle">Page 2 du Moushaf</strong>
-        <span class="badge" id="juzBadge">Juz 1</span>
-        <span class="badge" id="rangeBadge">2:1–2:5</span>
-      </div>
-      <div class="status" id="statusText">Prêt</div>
+  <main class="container">
+    <div class="status-banner" id="status-banner">
+      <span id="blocks-status">Blocs de données : vérification…</span>
+      <span id="save-status">Sauvegarde locale : active</span>
     </div>
-
-    <div id="content"></div>
-
-    <div class="nav-bottom">
-      <button id="prevBtnBottom">← Page précédente</button>
-      <span class="status" id="countStatus"></span>
-      <button id="nextBtnBottom">Page suivante →</button>
-    </div>
+    <div id="reader-root"></div>
   </main>
 
   <script>
-    // Initialisation du tableau global avant le chargement des fichiers JS externes
-    window.MUSHAF_PAGES = [];
-  </script>
+    window.BAQARA_PAGES = window.BAQARA_PAGES || [];
+    window.__LOADED_BLOCKS = [];
 
-  <!-- Chargement des 3 fichiers de données AVANT le script d'affichage -->
-  <script src="pages_02_15.js"></script>
-  <script src="pages_16_30.js"></script>
-  <script src="pages_31_49.js"></script>
-
-  <script>
-    const STORAGE_KEY = "baqarah_mot_a_mot_edits_v1";
-
-    function loadSavedEdits() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
-        return {};
+    function registerBaqaraPages(blockName, pagesArray) {
+      if (!Array.isArray(pagesArray)) return;
+      window.__LOADED_BLOCKS.push(blockName);
+      const existing = new Map(window.BAQARA_PAGES.map(p => [p.page, p]));
+      for (const p of pagesArray) {
+        existing.set(p.page, p);
       }
+      window.BAQARA_PAGES = Array.from(existing.values()).sort((a, b) => a.page - b.page);
+    }
+
+    const STORAGE_KEY = "baqara_fr_edits_v1";
+    const THEMES = ["theme-rose", "theme-mint", "theme-sky", "theme-lavender", "theme-peach"];
+
+    function loadEdits() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
     }
 
     function saveEdits(edits) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+        document.getElementById("save-status").textContent = "Sauvegarde locale : enregistrée";
+      } catch {
+        document.getElementById("save-status").textContent = "Sauvegarde locale : indisponible";
+      }
     }
 
-    // Fusionner et trier les pages sans doublons (par numéro de page)
-    function buildPages() {
-      const map = new Map();
-      const raw = [
-        ...(Array.isArray(window.MUSHAF_PAGES) ? window.MUSHAF_PAGES : []),
-        ...(Array.isArray(window.MUSHAF_DATA_PART1) ? window.MUSHAF_DATA_PART1 : []),
-        ...(Array.isArray(window.MUSHAF_DATA_PART2) ? window.MUSHAF_DATA_PART2 : []),
-        ...(Array.isArray(window.MUSHAF_DATA_PART3) ? window.MUSHAF_DATA_PART3 : [])
+    function normalizeAllah(text) {
+      return text
+        .replace(/ٱللَّٰهُ|ٱللَّهُ|ٱللهُ/g, "اللهُ")
+        .replace(/ٱللَّٰهِ|ٱللَّهِ|ٱللهِ/g, "اللهِ")
+        .replace(/ٱللَّٰهَ|ٱللَّهَ|ٱللهَ/g, "اللهَ")
+        .replace(/لِلَّٰهِ|لِلَّهِ|لِلهِ/g, "للهِ");
+    }
+
+    function colorizeTajweed(raw) {
+      const text = normalizeAllah(raw);
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped
+        .replace(/([^\s<]+(?:ّ|ً|ٌ|ٍ)[^\s<]*)/g, '<span class="tj-ghunna">$1</span>')
+        .replace(/(ٓ|ٰ|ۦ|ۧ)/g, '<span class="tj-madd">$1</span>');
+    }
+
+    function loadScriptOptional(src) {
+      return new Promise(resolve => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.body.appendChild(s);
+      });
+    }
+
+    (async function init() {
+      const blockFiles = [
+        "data/pages_02_15.js",
+        "data/pages_16_30.js",
+        "data/pages_31_49.js"
       ];
+      const results = await Promise.all(blockFiles.map(loadScriptOptional));
 
-      raw.forEach((p) => {
-        if (p && typeof p.page === "number") {
-          map.set(p.page, p);
+      const edits = loadEdits();
+      let pages = window.BAQARA_PAGES;
+
+      let currentPage = pages.length ? pages[0].page : 2;
+      let showAll = false;
+      let studyMode = false;
+      let editMode = false;
+      let query = "";
+
+      const root = document.getElementById("reader-root");
+      const select = document.getElementById("page-select");
+      const summary = document.getElementById("loaded-summary");
+      const blocksStatus = document.getElementById("blocks-status");
+
+      const loadedNames = blockFiles.filter((_, i) => results[i]);
+      blocksStatus.textContent = loadedNames.length
+        ? `Blocs chargés : ${loadedNames.join(", ")}`
+        : "Aucun fichier data/*.js détecté — ajoutez data/pages_02_15.js, data/pages_16_30.js et data/pages_31_49.js dans GitHub.";
+
+      function rebuildSelect() {
+        select.innerHTML = "";
+        for (const p of pages) {
+          const opt = document.createElement("option");
+          opt.value = p.page;
+          opt.textContent = `Page ${p.page} (${p.range || ""})`;
+          if (p.page === currentPage) opt.selected = true;
+          select.appendChild(opt);
         }
-      });
-
-      return Array.from(map.values()).sort((a, b) => a.page - b.page);
-    }
-
-    const pages = buildPages();
-    let currentIndex = 0;
-    let isEditMode = false;
-    let isStudyMode = false;
-    const savedEdits = loadSavedEdits();
-
-    const pageSelect = document.getElementById("pageSelect");
-    const pageTitle = document.getElementById("pageTitle");
-    const juzBadge = document.getElementById("juzBadge");
-    const rangeBadge = document.getElementById("rangeBadge");
-    const statusText = document.getElementById("statusText");
-    const countStatus = document.getElementById("countStatus");
-    const contentEl = document.getElementById("content");
-    const searchInput = document.getElementById("searchInput");
-
-    const studyBtn = document.getElementById("studyBtn");
-    const editBtn = document.getElementById("editBtn");
-    const exportBtn = document.getElementById("exportBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const printBtn = document.getElementById("printBtn");
-
-    function initSelect() {
-      pageSelect.innerHTML = "";
-      pages.forEach((p, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `Page ${p.page} (${p.range || ""})`;
-        pageSelect.appendChild(opt);
-      });
-    }
-
-    function getWordKey(pageNum, verseNum, wordIdx) {
-      return `${pageNum}|${verseNum}|${wordIdx}`;
-    }
-
-    function renderVerseCard(p, verse) {
-      const card = document.createElement("section");
-      card.className = `verse-card theme-${verse.theme || "rose"}`;
-
-      const header = document.createElement("div");
-      header.className = "verse-header";
-      header.innerHTML = `<span class="verse-num">${verse.num}</span>`;
-      card.appendChild(header);
-
-      const grid = document.createElement("div");
-      grid.className = "words-grid";
-
-      (verse.words || []).forEach((w, wIdx) => {
-        const box = document.createElement("div");
-        box.className = "word-box";
-
-        const ar = document.createElement("div");
-        ar.className = "ar";
-        ar.textContent = w.ar;
-
-        const key = getWordKey(p.page, verse.num, wIdx);
-        const fr = document.createElement("div");
-        fr.className = "fr";
-        fr.textContent = savedEdits[key] !== undefined ? savedEdits[key] : w.fr;
-        fr.contentEditable = isEditMode ? "true" : "false";
-
-        if (isEditMode) {
-          fr.addEventListener("input", () => {
-            savedEdits[key] = fr.textContent.trim();
-            saveEdits(savedEdits);
-            statusText.textContent = "Modifications enregistrées";
-          });
-        }
-
-        box.addEventListener("click", () => {
-          if (isStudyMode) box.classList.toggle("revealed");
-        });
-
-        box.appendChild(ar);
-        box.appendChild(fr);
-        grid.appendChild(box);
-      });
-
-      card.appendChild(grid);
-      return card;
-    }
-
-    function renderCurrentPage() {
-      const query = searchInput.value.trim().toLowerCase();
-      contentEl.innerHTML = "";
-
-      if (pages.length === 0) {
-        contentEl.innerHTML = `<div class="empty-state">Aucune page chargée. Vérifiez que les fichiers <code>pages_02_15.js</code>, <code>pages_16_30.js</code> et <code>pages_31_49.js</code> sont bien à côté de <code>index.html</code>.</div>`;
-        return;
+        const totalVerses = pages.reduce((acc, p) => acc + (p.verses ? p.verses.length : 0), 0);
+        summary.textContent = `${pages.length} page(s) · ${totalVerses} verset(s)`;
       }
 
-      if (query) {
-        let matches = 0;
-        pageTitle.textContent = `Recherche : "${searchInput.value.trim()}"`;
-        juzBadge.textContent = "Toutes les pages";
-        rangeBadge.textContent = "Filtré";
+      function render() {
+        const q = query.trim().toLowerCase();
+        const visiblePages = showAll
+          ? pages
+          : pages.filter(p => p.page === currentPage);
 
-        pages.forEach((p) => {
-          (p.verses || []).forEach((v) => {
-            const hit =
-              v.num.toLowerCase().includes(query) ||
-              (v.words || []).some((w, i) => {
-                const key = getWordKey(p.page, v.num, i);
-                const frText = (savedEdits[key] !== undefined ? savedEdits[key] : w.fr).toLowerCase();
-                return w.ar.includes(query) || frText.includes(query);
+        if (!visiblePages.length) {
+          root.innerHTML = `<div class="mushaf-page"><p>Aucune page à afficher pour cette sélection.</p></div>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        let verseCounter = 0;
+
+        for (const pageObj of visiblePages) {
+          const matchingVerses = (pageObj.verses || []).filter(v => {
+            if (!q) return true;
+            if ((v.num || "").toLowerCase().includes(q)) return true;
+            return (v.words || []).some(w => (w.fr || "").toLowerCase().includes(q));
+          });
+          if (q && !matchingVerses.length) continue;
+
+          const sec = document.createElement("section");
+          sec.className = "mushaf-page" + (studyMode ? " study-hidden" : "") + (editMode ? " edit-mode" : "");
+
+          sec.innerHTML = `
+            <div class="page-header">
+              <span>Page ${pageObj.page} du Moushaf · Juz’ ${pageObj.juz || 1}</span>
+              <span>Versets ${pageObj.range || ""}</span>
+            </div>
+          `;
+
+          for (const verse of matchingVerses) {
+            const themeClass = verse.theme ? `theme-${verse.theme}` : THEMES[verseCounter % THEMES.length];
+            verseCounter++;
+
+            const frame = document.createElement("article");
+            frame.className = `verse-frame ${themeClass}`;
+
+            const meta = document.createElement("div");
+            meta.className = "verse-meta";
+            meta.innerHTML = `<span class="verse-badge">${verse.num}</span><span>Sourate Al-Baqarah</span>`;
+            frame.appendChild(meta);
+
+            const flow = document.createElement("div");
+            flow.className = "words-flow";
+
+            (verse.words || []).forEach((w, idx) => {
+              const key = `${verse.num}:${idx}`;
+              const glossText = Object.prototype.hasOwnProperty.call(edits, key) ? edits[key] : (w.fr || "");
+
+              const card = document.createElement("div");
+              card.className = "word-card";
+
+              const ar = document.createElement("div");
+              ar.className = "ar-word";
+              ar.innerHTML = colorizeTajweed(w.ar || "");
+
+              const fr = document.createElement("div");
+              fr.className = "fr-gloss";
+              fr.textContent = glossText;
+              fr.contentEditable = editMode ? "true" : "false";
+
+              card.addEventListener("click", () => {
+                if (studyMode && !editMode) {
+                  card.classList.toggle("revealed");
+                }
               });
-            if (hit) {
-              matches++;
-              contentEl.appendChild(renderVerseCard(p, v));
-            }
-          });
-        });
 
-        if (matches === 0) {
-          contentEl.innerHTML = `<div class="empty-state">Aucun résultat pour « ${searchInput.value.trim()} ».</div>`;
+              fr.addEventListener("input", () => {
+                edits[key] = fr.textContent.trim();
+                saveEdits(edits);
+              });
+
+              card.appendChild(ar);
+              card.appendChild(fr);
+              flow.appendChild(card);
+            });
+
+            frame.appendChild(flow);
+            sec.appendChild(frame);
+          }
+
+          const footer = document.createElement("div");
+          footer.className = "page-footer-marker";
+          footer.textContent = `Fin de la Page ${pageObj.page} du Moushaf`;
+          sec.appendChild(footer);
+
+          frag.appendChild(sec);
         }
-        statusText.textContent = `${matches} verset(s) trouvé(s)`;
-        countStatus.textContent = `${pages.length} page(s) chargée(s)`;
-        return;
+
+        root.innerHTML = "";
+        root.appendChild(frag);
       }
 
-      const p = pages[currentIndex];
-      pageSelect.value = currentIndex;
-      pageTitle.textContent = `Page ${p.page} du Moushaf`;
-      juzBadge.textContent = `Juz ${p.juz || 1}`;
-      rangeBadge.textContent = p.range || "";
+      rebuildSelect();
+      render();
 
-      (p.verses || []).forEach((v) => {
-        contentEl.appendChild(renderVerseCard(p, v));
+      document.getElementById("prev-page").addEventListener("click", () => {
+        showAll = false;
+        document.getElementById("all-pages-btn").classList.remove("active");
+        const idx = pages.findIndex(p => p.page === currentPage);
+        if (idx > 0) { currentPage = pages[idx - 1].page; select.value = currentPage; render(); }
       });
 
-      const prevDisabled = currentIndex <= 0;
-      const nextDisabled = currentIndex >= pages.length - 1;
-      document.getElementById("prevBtn").disabled = prevDisabled;
-      document.getElementById("prevBtnBottom").disabled = prevDisabled;
-      document.getElementById("nextBtn").disabled = nextDisabled;
-      document.getElementById("nextBtnBottom").disabled = nextDisabled;
+      document.getElementById("next-page").addEventListener("click", () => {
+        showAll = false;
+        document.getElementById("all-pages-btn").classList.remove("active");
+        const idx = pages.findIndex(p => p.page === currentPage);
+        if (idx >= 0 && idx < pages.length - 1) { currentPage = pages[idx + 1].page; select.value = currentPage; render(); }
+      });
 
-      countStatus.textContent = `Page ${currentIndex + 1} sur ${pages.length} (Moushaf : ${pages.map((x) => x.page).join(", ")})`;
-      statusText.textContent = isEditMode ? "Mode Édition actif" : isStudyMode ? "Mode Étude actif" : "Prêt";
-    }
+      select.addEventListener("change", () => {
+        showAll = false;
+        document.getElementById("all-pages-btn").classList.remove("active");
+        currentPage = Number(select.value);
+        render();
+      });
 
-    function goPrev() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        searchInput.value = "";
-        renderCurrentPage();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
+      document.getElementById("all-pages-btn").addEventListener("click", e => {
+        showAll = !showAll;
+        e.currentTarget.classList.toggle("active", showAll);
+        render();
+      });
 
-    function goNext() {
-      if (currentIndex < pages.length - 1) {
-        currentIndex++;
-        searchInput.value = "";
-        renderCurrentPage();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
+      document.getElementById("search-input").addEventListener("input", e => {
+        query = e.target.value;
+        if (query.trim()) { showAll = true; document.getElementById("all-pages-btn").classList.add("active"); }
+        render();
+      });
 
-    document.getElementById("prevBtn").addEventListener("click", goPrev);
-    document.getElementById("prevBtnBottom").addEventListener("click", goPrev);
-    document.getElementById("nextBtn").addEventListener("click", goNext);
-    document.getElementById("nextBtnBottom").addEventListener("click", goNext);
+      document.getElementById("study-btn").addEventListener("click", e => {
+        studyMode = !studyMode;
+        if (studyMode) editMode = false;
+        e.currentTarget.classList.toggle("active", studyMode);
+        document.getElementById("edit-btn").classList.remove("active");
+        render();
+      });
 
-    pageSelect.addEventListener("change", (e) => {
-      currentIndex = Number(e.target.value);
-      searchInput.value = "";
-      renderCurrentPage();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+      document.getElementById("edit-btn").addEventListener("click", e => {
+        editMode = !editMode;
+        if (editMode) studyMode = false;
+        e.currentTarget.classList.toggle("active", editMode);
+        document.getElementById("study-btn").classList.remove("active");
+        render();
+      });
 
-    searchInput.addEventListener("input", renderCurrentPage);
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ pages, edits }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "baqara-mot-a-mot-modifie.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
 
-    studyBtn.addEventListener("click", () => {
-      isStudyMode = !isStudyMode;
-      document.body.classList.toggle("study-mode", isStudyMode);
-      studyBtn.classList.toggle("active", isStudyMode);
-      renderCurrentPage();
-    });
-
-    editBtn.addEventListener("click", () => {
-      isEditMode = !isEditMode;
-      document.body.classList.toggle("edit-mode", isEditMode);
-      editBtn.classList.toggle("active", isEditMode);
-      renderCurrentPage();
-    });
-
-    exportBtn.addEventListener("click", () => {
-      const merged = pages.map((p) => ({
-        ...p,
-        verses: (p.verses || []).map((v) => ({
-          ...v,
-          words: (v.words || []).map((w, i) => {
-            const key = getWordKey(p.page, v.num, i);
-            return { ar: w.ar, fr: savedEdits[key] !== undefined ? savedEdits[key] : w.fr };
-          })
-        }))
-      }));
-
-      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "sourate_al_baqarah_data.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      statusText.textContent = "Export JSON téléchargé";
-    });
-
-    resetBtn.addEventListener("click", () => {
-      if (confirm("Réinitialiser toutes vos modifications locales ?")) {
+      document.getElementById("reset-btn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
-        Object.keys(savedEdits).forEach((k) => delete savedEdits[k]);
-        renderCurrentPage();
-        statusText.textContent = "Modifications réinitialisées";
-      }
-    });
+        Object.keys(edits).forEach(k => delete edits[k]);
+        document.getElementById("save-status").textContent = "Sauvegarde locale : réinitialisée";
+        render();
+      });
 
-    printBtn.addEventListener("click", () => window.print());
-
-    // Initialisation immédiate après chargement des 3 fichiers JS
-    initSelect();
-    renderCurrentPage();
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+    })();
   </script>
 </body>
 </html>
